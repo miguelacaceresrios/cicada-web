@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../../">cicada</a>
+  <ul>
+    <li><a href="../">Empezar</a></li>
+  </ul>
+  <details open><summary>Guías</summary><ul><li><a href="../guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="../guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="../guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="../guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="../guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="../guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a class="on" href="../guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="../guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details><summary>Lenguaje</summary><ul><li><a href="../lenguaje.html">Todo en una página</a></li><li><a href="../lenguaje.html#tiempo">Tiempo</a></li><li><a href="../lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="../lenguaje.html#patrones">Patrones</a></li><li><a href="../lenguaje.html#samples">Samples</a></li><li><a href="../lenguaje.html#visuales">Visuales</a></li><li><a href="../lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="../lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="../lenguaje.html#errores">Errores</a></li><li><a href="../lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<p class="eyebrow">guía 08</p><h1>Samples</h1>
+<p>La vieja escuela del gabber: coges un tema que todos conocen, lo aceleras a 190 y lo destrozas. Aquí se hace en cuatro líneas.</p>
+<figure class="shot"><img src="img/08.jpg" alt="Una melodía troceada sonando sobre el kick" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></figure>
+<h2 id="un-audio"><a class="anchor" href="#un-audio">Un audio</a></h2>
+<p><code>sample</code> toca un archivo de audio. Para traer el tuyo, pulsa <strong>importar</strong> arriba o arrastra el archivo a la ventana; también vale un enlace de YouTube. Aquí usamos una melodía de ejemplo de ocho notas.</p>
+<pre class="code" data-lang="cicada"><code>bpm 128
+length 4
+
+melodia = sample &quot;sonidos/melodia.wav&quot;
+
+melodia x</code></pre>
+<blockquote><span class="tag">prueba</span>Pon <code>melodia x x</code> para oírla dos veces por ciclo: cada golpe corta al anterior.</blockquote>
+<h2 id="a-tempo-de-hardcore"><a class="anchor" href="#a-tempo-de-hardcore">A tempo de hardcore</a></h2>
+<p><code>bpm 128</code> dice a qué tempo está el audio original, y CICADA lo lleva al tempo de tu tema. Ese salto de 128 a 190 es todo el truco.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+length 4
+
+melodia = sample &quot;sonidos/melodia.wav&quot; bpm 128
+
+kick    X...x...X...x... dist 0.9
+melodia x</code></pre>
+<blockquote><span class="tag">prueba</span>Quita <code>bpm 128</code> y escucha cómo se descuadra.</blockquote>
+<h2 id="en-trozos"><a class="anchor" href="#en-trozos">En trozos</a></h2>
+<p><code>trozos 8</code> la parte en ocho trozos iguales, y cada número toca uno. En orden suena igual que entera; desordenada, ya es tuya.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+length 4
+
+melodia = sample &quot;sonidos/melodia.wav&quot; bpm 128 trozos 8
+
+kick    X...x...X...x... dist 0.9
+melodia 0 1 2 3 4 5 6 7</code></pre>
+<blockquote><span class="tag">prueba</span>Prueba <code>7 6 5 4 3 2 1 0</code>.</blockquote>
+<h2 id="tu-version"><a class="anchor" href="#tu-version">Tu versión</a></h2>
+<p>Repite, salta y deja huecos: así se hace un bootleg.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+length 8
+
+melodia = sample &quot;sonidos/melodia.wav&quot; bpm 128 trozos 8
+
+kick    X...x...X...x... dist 0.9
+snare   ....x.......x...
+melodia 0 0 2 ~ 4 4 [6 7] ~</code></pre>
+<blockquote><span class="tag">prueba</span>Añade otra línea con notas: <code>melodia C5 ~ G4 ~</code>. Una línea toca trozos o notas, no las dos cosas.</blockquote>
+<h2 id="que-se-derrita"><a class="anchor" href="#que-se-derrita">Que se derrita</a></h2>
+<p>Para que el sample se funda con el gabber en vez de ir pegado encima: <code>dist</code> lo satura, <code>crush</code> lo rompe y <code>pump</code> lo hace agacharse con cada kick.</p>
+<pre class="code" data-lang="cicada"><code>bpm 200
+length 8
+
+melodia = sample &quot;sonidos/melodia.wav&quot; bpm 128 trozos 8 dist 0.6 crush 0.5 pump 0.8 hpf 300
+
+kick    X...x...X...x... dist 0.95
+melodia 0 0 2 ~ 4 4 [6 7] ~</code></pre>
+<blockquote><span class="tag">prueba</span>Sube <code>crush</code> a 1 y <code>pump</code> a 1: queda destrozado y bombeando.</blockquote>
+<h2 id="de-corrido"><a class="anchor" href="#de-corrido">De corrido</a></h2>
+<p>Un patrón dura un ciclo: <code>tema x</code> vuelve a empezar el tramo en cada compás. Para que un tema largo suene seguido, al importarlo elige <strong>por compás</strong>: lo trocea en un trozo por compás y escribe <code>tema &lt;0 1 2 …&gt;</code> con <code>ciclos</code>, que recorre un trozo en cada ciclo.</p>
+<pre class="code" data-lang="cicada"><code>bpm 128
+length 4
+
+melodia = sample &quot;sonidos/melodia.wav&quot; ciclos 1 trozos 2
+
+kick    x...x...x...x...
+melodia &lt;0 1&gt;</code></pre>
+<blockquote><span class="tag">prueba</span>Aquí la melodía cabe en un ciclo y se parte en dos: <code>&lt;0 1&gt;</code> toca la primera mitad en un ciclo y la segunda en el siguiente. Con un tema de 16 compases, <code>ciclos 16 trozos 16</code> y del 0 al 15.</blockquote>
+<h2 id="un-tramo"><a class="anchor" href="#un-tramo">Un tramo</a></h2>
+<p>Con un tema largo, <code>desde</code> y <code>hasta</code> eligen la parte, en segundos. Al importar puedes elegirla escuchándola.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+length 4
+
+melodia = sample &quot;sonidos/melodia.wav&quot; desde 0.94 bpm 128 trozos 4
+
+kick    X...x...X...x... dist 0.9
+melodia 0 1 [2 2] 3</code></pre>
+<blockquote><span class="tag">prueba</span>Cambia <code>desde 0.94</code> por <code>desde 0</code> y <code>trozos 4</code> por <code>trozos 8</code>.</blockquote><nav class="pager"><a href="07-cadenas.html">‹ Cadenas</a><a href="09-sonido.html">Diseño de sonido ›</a></nav>
+</main>
+<aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#un-audio">Un audio</a></li><li class="l2"><a href="#a-tempo-de-hardcore">A tempo de hardcore</a></li><li class="l2"><a href="#en-trozos">En trozos</a></li><li class="l2"><a href="#tu-version">Tu versión</a></li><li class="l2"><a href="#que-se-derrita">Que se derrita</a></li><li class="l2"><a href="#de-corrido">De corrido</a></li><li class="l2"><a href="#un-tramo">Un tramo</a></li></ul></aside>
+</div>
+<script src="../manual.js"></script>
+</body>
+</html>

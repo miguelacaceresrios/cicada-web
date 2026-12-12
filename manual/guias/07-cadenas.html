@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadenas · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../../">cicada</a>
+  <ul>
+    <li><a href="../">Empezar</a></li>
+  </ul>
+  <details open><summary>Guías</summary><ul><li><a href="../guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="../guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="../guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="../guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="../guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a class="on" href="../guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="../guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="../guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details><summary>Lenguaje</summary><ul><li><a href="../lenguaje.html">Todo en una página</a></li><li><a href="../lenguaje.html#tiempo">Tiempo</a></li><li><a href="../lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="../lenguaje.html#patrones">Patrones</a></li><li><a href="../lenguaje.html#samples">Samples</a></li><li><a href="../lenguaje.html#visuales">Visuales</a></li><li><a href="../lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="../lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="../lenguaje.html#errores">Errores</a></li><li><a href="../lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<p class="eyebrow">guía 07</p><h1>Cadenas</h1>
+<p>Para cuando los fondos de serie se te quedan cortos: arma el tuyo pieza a pieza, como en un live de visuales.</p>
+<figure class="shot"><img src="img/07.jpg" alt="Un fondo hecho con una cadena: rayas plegadas en caleidoscopio" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></figure>
+<h2 id="una-fuente"><a class="anchor" href="#una-fuente">Una fuente</a></h2>
+<p><code>visual drop:</code> arma el fondo del drop. La primera línea de debajo es la fuente, de donde sale la imagen: <code>rayas</code>, <code>ruido</code>, <code>celdas</code>, <code>forma</code>, <code>degradado</code> o un fondo de los de siempre, como <code>portal</code>.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+
+visual drop:
+  rayas 20
+
+drop 8:
+  kick X...x...X...x... dist 0.9</code></pre>
+<blockquote><span class="tag">prueba</span>Cambia <code>rayas 20</code> por <code>celdas 6</code> o por <code>portal</code>.</blockquote>
+<h2 id="paso-a-paso"><a class="anchor" href="#paso-a-paso">Paso a paso</a></h2>
+<p>Debajo de la fuente, un efecto por línea, en orden, como una cadena de pedales: <code>caleido</code> lo pliega en espejos, <code>gira</code> lo hace girar y <code>color</code> lo tiñe.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+
+visual drop:
+  rayas 20
+  caleido 6
+  gira 0 0.05
+  color violeta
+
+drop 8:
+  kick X...x...X...x... dist 0.9</code></pre>
+<blockquote><span class="tag">prueba</span>Cambia <code>caleido 6</code> por <code>caleido 12</code>.</blockquote>
+<h2 id="que-baile-con-la-musica"><a class="anchor" href="#que-baile-con-la-musica">Que baile con la música</a></h2>
+<p>Un número puede ser un patrón, <code>[4 6 8 12]</code>, que cambia en cada paso del compás, o una pista: <code>kick*0.1</code> salta con cada kick.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+
+visual drop:
+  rayas 20
+  caleido [4 6 8 12]
+  gira kick*0.1 0.05
+  ondula ruido 0.2
+
+drop 8:
+  kick  X...x...X...x... dist 0.9
+  snare ....x.......x...</code></pre>
+<blockquote><span class="tag">prueba</span>Prueba <code>zoom kick*0.5</code> debajo de <code>rayas</code>.</blockquote>
+<h2 id="estelas"><a class="anchor" href="#estelas">Estelas</a></h2>
+<p><code>eco</code> deja debajo el rastro de lo que acaba de pasar, un poco acercado. Es el efecto de túnel que se traga la imagen.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+
+bajo = synth saw gain 0.5 lpf 900
+
+visual break:
+  flor
+  caleido 8
+  zoom bajo*0.5
+  eco 0.92 0.015
+
+break 8:
+  bajo C2 ~ G1 ~</code></pre>
+<blockquote><span class="tag">prueba</span>Quita la línea del eco y mira la diferencia.</blockquote><nav class="pager"><a href="06-visuales.html">‹ Visuales</a><a href="08-samples.html">Samples ›</a></nav>
+</main>
+<aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#una-fuente">Una fuente</a></li><li class="l2"><a href="#paso-a-paso">Paso a paso</a></li><li class="l2"><a href="#que-baile-con-la-musica">Que baile con la música</a></li><li class="l2"><a href="#estelas">Estelas</a></li></ul></aside>
+</div>
+<script src="../manual.js"></script>
+</body>
+</html>

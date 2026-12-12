@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenguaje · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../">cicada</a>
+  <ul>
+    <li><a href="">Empezar</a></li>
+  </ul>
+  <details><summary>Guías</summary><ul><li><a href="guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details open><summary>Lenguaje</summary><ul><li><a class="on" href="lenguaje.html">Todo en una página</a></li><li><a href="lenguaje.html#tiempo">Tiempo</a></li><li><a href="lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="lenguaje.html#patrones">Patrones</a></li><li><a href="lenguaje.html#samples">Samples</a></li><li><a href="lenguaje.html#visuales">Visuales</a></li><li><a href="lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="lenguaje.html#errores">Errores</a></li><li><a href="lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<h1>Lenguaje CICADA 0.2</h1>
+<p>Este documento describe lo que el parser acepta hoy. Todo lo que no aparece aquí queda fuera de la 0.2 a propósito.</p>
+<pre class="code" data-lang="text"><code># Los comentarios empiezan con #
+bpm 200
+seed 2026
+
+bass = synth saw gain 0.7 lpf 900  # declarar un sonido, con sus efectos
+hat  x?x?x?x? gain 0.5             # fuera de secciones: suena en toda la pieza
+
+intro 8:                           # sección de 8 ciclos
+  energy 0.3
+  kick x...x...x...x... dist 0.4
+
+drop 16:
+  energy 1
+  kick X...x...X...x... dist 0.9
+  bass C1 C1 G0 [C1 C2]</code></pre>
+<h2 id="tiempo"><a class="anchor" href="#tiempo">Tiempo</a></h2>
+<ul><li>La unidad es el <strong>ciclo</strong>. Por defecto un ciclo es un compás de 4 beats (se cambia con <code>beats N</code>).</li><li>Cada patrón <strong>reparte sus pasos a lo largo de un ciclo</strong>. <code>x.x.x.x.</code> tiene 8 pasos de 1/8 de ciclo; <code>xxxx</code> tiene 4 pasos de 1/4.</li><li>Internamente el tiempo es una <strong>fracción exacta</strong>, nunca un <code>f64</code>. Solo se convierte a muestras en el motor de audio.</li></ul>
+<h2 id="tipos-de-linea"><a class="anchor" href="#tipos-de-linea">Tipos de línea</a></h2>
+<div class="table"><table><thead><tr><th>Forma</th><th>Ejemplo</th><th>Qué es</th></tr></thead><tbody><tr><td><code>ajuste valor</code></td><td><code>bpm 195</code></td><td>Ajuste global</td></tr><tr><td><code>dato &quot;texto&quot;</code></td><td><code>title &quot;Rotterdam&quot;</code></td><td>Datos de la pieza</td></tr><tr><td><code>import &quot;archivo&quot;</code></td><td><code>import &quot;paleta.cicada&quot;</code></td><td>Trae los sonidos de otro archivo</td></tr><tr><td><code>pista = sonido [mods]</code></td><td><code>bass = synth saw gain 0.8</code></td><td>Declaración de sonido</td></tr><tr><td><code>nombre ciclos:</code></td><td><code>drop 16:</code></td><td>Sección; su cuerpo va indentado</td></tr><tr><td><code>pista patrón [mods]</code></td><td><code>kick x.x.x.x. dist 0.7</code></td><td>Patrón</td></tr><tr><td><code>energy valor</code></td><td><code>energy 0.8</code></td><td>Solo dentro de una sección</td></tr></tbody></table></div>
+<p>El orden de las declaraciones no importa: se puede usar <code>bass</code> antes de declararlo.</p>
+<h3 id="ajustes"><a class="anchor" href="#ajustes">Ajustes</a></h3>
+<div class="table"><table><thead><tr><th>Ajuste</th><th>Valor</th><th>Por defecto</th></tr></thead><tbody><tr><td><code>bpm</code></td><td>entre 20 y 1000</td><td>120</td></tr><tr><td><code>beats</code></td><td>beats por ciclo, entero de 1 a 32</td><td>4</td></tr><tr><td><code>seed</code></td><td>entero ≥ 0</td><td>0</td></tr><tr><td><code>length</code></td><td>duración en ciclos si no hay secciones</td><td>8</td></tr><tr><td><code>master</code></td><td>nivel de salida, entre 0 y 1</td><td>1</td></tr></tbody></table></div>
+<p><code>master</code> se aplica <strong>después</strong> del limitador, así que escala el archivo entero de forma predecible: <code>master 0.5</code> son 6 dB menos. Con 1 la pieza sale a -1 dBTP, el techo de las plataformas; <code>master 0.55</code> la deja cerca de los -14 LUFS a los que YouTube y Spotify normalizan.</p>
+<p>No es el volumen de escucha de Studio, que solo afecta a los altavoces y no toca lo que se exporta.</p>
+<p>Una pieza no puede pasar de una hora. El límite existe porque un tempo muy lento con muchos ciclos pide cientos de gigabytes al renderizar; es mejor decirlo con un error que quedarse sin memoria.</p>
+<h3 id="datos-de-la-pieza"><a class="anchor" href="#datos-de-la-pieza">Datos de la pieza</a></h3>
+<p><code>title</code> y <code>artist</code> no cambian el sonido: salen en la cabecera del vídeo y en la barra inferior, que es lo que necesita una publicación en YouTube.</p>
+<pre class="code" data-lang="text"><code>title &quot;Hakken Ritual&quot;
+artist &quot;Isometrical&quot;</code></pre>
+<h3 id="importar-una-paleta"><a class="anchor" href="#importar-una-paleta">Importar una paleta</a></h3>
+<p>Un disco entero suele compartir el mismo bombo y el mismo bajo. En vez de copiarlos en cada track, se ponen en un archivo aparte y se importan:</p>
+<pre class="code" data-lang="text"><code># paleta.cicada — solo sonidos, ni un ajuste
+golpe = kick  dist 0.85
+sub   = synth sine gain 0.6 lpf 220
+plomo = synth square hpf 450 delay 0.3</code></pre>
+<pre class="code" data-lang="text"><code># 01-ritual.cicada
+import &quot;paleta.cicada&quot;
+bpm 200
+
+drop 16:
+  golpe X...x...X...x...
+  sub   C1 C1 G0 C1</code></pre>
+<p>Reglas:</p>
+<ul><li>Una ruta es <strong>relativa al archivo donde está escrita</strong>. Eso vale para los <code>import</code> y para los <code>sample</code> de una paleta: un pack de sonidos en su propia carpeta funciona igual lo guardes donde lo guardes.</li><li>Un archivo importado <strong>solo puede declarar sonidos</strong>. Un ajuste, una sección o un patrón dentro de él son un error, y el mensaje dice dónde está el problema y en qué archivo.</li><li>Una paleta puede importar otra. Un círculo se detecta y se avisa.</li><li>Si dos paletas importan la misma, sus sonidos entran una sola vez.</li><li>Los errores dentro de una paleta se muestran con su archivo y su línea, no con los del track que la importa.</li><li>Si el track declara un sonido que ya trae la paleta, es un choque de nombres y se avisa: no se sobrescribe en silencio.</li></ul>
+<p>La paleta por sí sola es una pieza válida, muda: se puede abrir y comprobar como cualquier otra.</p>
+<h3 id="sonidos"><a class="anchor" href="#sonidos">Sonidos</a></h3>
+<div class="table"><table><thead><tr><th>Sonido</th><th>Tipo de patrón</th><th>Descripción</th></tr></thead><tbody><tr><td><code>kick [estilo]</code></td><td>golpes</td><td>Dos barridos de pitch, chasquido de ataque y cuerpo. Sin estilo, el kick gabber</td></tr><tr><td><code>snare [estilo]</code></td><td>golpes</td><td>Tono corto con ruido filtrado</td></tr><tr><td><code>hat [estilo]</code></td><td>golpes</td><td>Ruido agudo con envolvente corta</td></tr><tr><td><code>synth onda</code></td><td>notas</td><td>Osciladores sin aliasing (PolyBLEP) con envolvente. Sin onda, <code>saw</code></td></tr><tr><td><code>sample &quot;ruta.mp3&quot;</code></td><td>golpes, trozos o notas</td><td>Un audio (wav, mp3, flac, ogg o m4a), relativo al archivo <code>.cicada</code>. Ver <a href="#samples">Samples</a></td></tr></tbody></table></div>
+<p><code>kick</code>, <code>snare</code> y <code>hat</code> se pueden usar sin declararlos. Cualquier otro nombre necesita su declaración.</p>
+<p><strong>Estilos de los golpes</strong>, detrás del sonido: <code>kick hardstyle</code>, <code>snare clap</code>.</p>
+<div class="table"><table><thead><tr><th>Sonido</th><th>Estilo</th><th>Cómo suena</th></tr></thead><tbody><tr><td><code>kick</code></td><td><code>gabber</code></td><td>El de siempre: golpe seco y grave, para distorsionar</td></tr><tr><td><code>kick</code></td><td><code>hardstyle</code></td><td>Cola larga y afinada, con saturación propia</td></tr><tr><td><code>kick</code></td><td><code>frenchcore</code></td><td>Muy corto y con mucho golpe, para 200 bpm o más</td></tr><tr><td><code>kick</code></td><td><code>donk</code></td><td>Agudo, corto y con rebote: el «donk» del hard bass</td></tr><tr><td><code>kick</code></td><td><code>techno</code></td><td>Redondo y limpio</td></tr><tr><td><code>snare</code></td><td><code>clap</code></td><td>Tres palmadas muy seguidas y una cola de sala</td></tr><tr><td><code>snare</code></td><td><code>rim</code></td><td>Un golpe agudo en el aro</td></tr><tr><td><code>hat</code></td><td><code>open</code></td><td>Abierto: más grave y se queda sonando</td></tr></tbody></table></div>
+<p>**Ondas de <code>synth</code>**:</p>
+<div class="table"><table><thead><tr><th>Onda</th><th>Cómo suena</th></tr></thead><tbody><tr><td><code>saw</code></td><td>Sierra: brillante, la base de casi todo</td></tr><tr><td><code>square</code></td><td>Cuadrada: hueca</td></tr><tr><td><code>pulse</code></td><td>Cuadrada estrecha: nasal</td></tr><tr><td><code>sine</code></td><td>Senoidal: el sub más limpio</td></tr><tr><td><code>triangle</code></td><td>Triangular: suave, entre <code>sine</code> y <code>square</code></td></tr><tr><td><code>noise</code></td><td>Ruido: barridos, subidas y golpes de aire</td></tr><tr><td><code>hoover</code></td><td>El hoover de rave: cinco sierras desafinadas que caen en picado al empezar</td></tr><tr><td><code>reese</code></td><td>Dos sierras que se baten: el bajo grueso que se mueve</td></tr><tr><td><code>acid</code></td><td>Una 303: sierra con un filtro resonante que se abre en cada nota</td></tr></tbody></table></div>
+<h3 id="secciones"><a class="anchor" href="#secciones">Secciones</a></h3>
+<p>Las secciones se suceden en el orden en que se escriben, sin huecos. Los patrones escritos fuera de cualquier sección suenan en todas. Si no hay secciones, la pieza dura <code>length</code> ciclos.</p>
+<p>El <strong>tipo</strong> de la sección se deduce de su nombre: <code>intro</code>, <code>build</code>, <code>drop</code>, <code>break</code> y <code>outro</code> (también <code>drop2</code>, <code>drop_b</code>…). El tipo y la <code>energy</code> (de 0 a 1, por defecto 0.5) viajan en la IR para que las visuales sepan en qué momento de la pieza están.</p>
+<h3 id="modificadores"><a class="anchor" href="#modificadores">Modificadores</a></h3>
+<p>Hay dos familias, y se distinguen por dónde pueden ir.</p>
+<p><strong>De sonido</strong>: valen tanto en la declaración de la pista (donde fijan el valor por defecto) como en una línea de patrón (donde afectan solo a esa línea).</p>
+<div class="table"><table><thead><tr><th>Modificador</th><th>Rango</th><th>Por defecto</th><th>Efecto</th></tr></thead><tbody><tr><td><code>gain</code></td><td>0 a 4</td><td>1</td><td>Volumen</td></tr><tr><td><code>dist</code></td><td>0 a 1</td><td>0</td><td>Saturación</td></tr><tr><td><code>pan</code></td><td>-1 a 1</td><td>0</td><td>Posición estéreo: -1 izquierda, 1 derecha</td></tr><tr><td><code>prob</code></td><td>0 a 1</td><td>0.5</td><td>Probabilidad de los golpes <code>?</code></td></tr></tbody></table></div>
+<p><strong>De forma</strong>: solo en la declaración. Dicen cómo es el sonido en sí.</p>
+<div class="table"><table><thead><tr><th>Modificador</th><th>Vale en</th><th>Rango</th><th>Efecto</th></tr></thead><tbody><tr><td><code>attack</code></td><td>synth</td><td>0 a 4 s</td><td>Lo que tarda la nota en llegar arriba</td></tr><tr><td><code>decay</code></td><td>synth, golpes</td><td>0.005 a 4 s</td><td>En un synth, lo que tarda en bajar hasta <code>sustain</code>. En un golpe, lo que dura su cola</td></tr><tr><td><code>sustain</code></td><td>synth</td><td>0 a 1</td><td>El nivel mientras la nota sigue apretada. Con <code>decay</code> y sin <code>sustain</code>, 0: un pluck</td></tr><tr><td><code>release</code></td><td>synth</td><td>0 a 4 s</td><td>Lo que tarda en apagarse al soltarla</td></tr><tr><td><code>tune</code></td><td>golpes</td><td>20 a 2000 Hz</td><td>Afina el golpe: el grave del kick, el tono de la caja, el brillo del hat</td></tr><tr><td><code>voices</code></td><td>synth</td><td>1 a 9</td><td>Osciladores por nota: con varios, un supersaw</td></tr><tr><td><code>detune</code></td><td>synth</td><td>0 a 1</td><td>Cuánto se desafinan las voces entre sí; las de fuera, además, van a los lados</td></tr><tr><td><code>glide</code></td><td>synth</td><td>0 a 1 s</td><td>Cada nota llega arrastrándose desde la anterior</td></tr><tr><td><code>env</code></td><td>synth con <code>lpf</code></td><td>0 a 1</td><td>El <code>lpf</code> se abre al empezar cada nota y se cierra: el «uaa» del acid</td></tr></tbody></table></div>
+<p><strong>De efectos</strong>: solo en la declaración de la pista, porque actúan sobre la suma de sus voces y no sobre un golpe suelto.</p>
+<div class="table"><table><thead><tr><th>Modificador</th><th>Rango</th><th>Efecto</th></tr></thead><tbody><tr><td><code>lpf</code></td><td>20 a 20000 Hz</td><td>Paso bajo: quita agudos</td></tr><tr><td><code>hpf</code></td><td>20 a 20000 Hz</td><td>Paso alto: quita graves y hace sitio al kick</td></tr><tr><td><code>res</code></td><td>0 a 1</td><td>Resonancia de <code>lpf</code> y <code>hpf</code>: un pico que chilla en el corte</td></tr><tr><td><code>crush</code></td><td>0 a 1</td><td>Lo rompe: menos bits y menos resolución. Con 1, destrozado</td></tr><tr><td><code>fold</code></td><td>0 a 1</td><td>Pliega la onda en vez de recortarla: otra distorsión, más metálica</td></tr><tr><td><code>pump</code></td><td>0 a 1</td><td>Se agacha con cada golpe del kick y vuelve antes del siguiente tiempo. Con 1 desaparece del todo en cada golpe</td></tr><tr><td><code>chorus</code></td><td>0 a 1</td><td>Una copia que se mueve unos milisegundos: más ancho y más gordo</td></tr><tr><td><code>phaser</code></td><td>0 a 1</td><td>Huecos que suben y bajan por el sonido</td></tr><tr><td><code>chop</code></td><td>0 a 1</td><td>Corta la pista en semicorcheas, como una puerta de trance</td></tr><tr><td><code>width</code></td><td>0 a 2</td><td>Anchura estéreo: 0 mono, 1 como está, 2 muy abierta</td></tr><tr><td><code>delay</code></td><td>0 a 1</td><td>Cuánto se manda a su eco ping-pong</td></tr><tr><td><code>tiempo</code></td><td>0.0625 a 4</td><td>Separación del eco, en tiempos: 0.75 es una corchea con puntillo. Por defecto, 3/16 de ciclo</td></tr><tr><td><code>feedback</code></td><td>0 a 0.95</td><td>Cuánto vuelve el eco sobre sí mismo: cuántas veces se repite</td></tr><tr><td><code>reverb</code></td><td>0 a 1</td><td>Cuánto se manda a su reverb</td></tr><tr><td><code>sala</code></td><td>0 a 1</td><td>Tamaño de la reverb: 0 un cuarto, 1 una nave</td></tr></tbody></table></div>
+<p><strong>El orden importa</strong>: los efectos suenan en el orden en que se escriben. <code>fold 0.7 lpf 500</code> rompe y luego quita los agudos (queda oscuro); <code>lpf 500 fold 0.7</code> filtra y luego rompe (vuelve áspero). El delay y la reverb van siempre al final, con lo que sale de la cadena, y cada pista tiene los suyos: una puede tener un eco largo y otra una sala pequeña.</p>
+<p><code>pump</code> escucha al <code>kick</code> y a los samples cuyo nombre lleva «kick» o «bd»; sin ninguno de ellos, no hace nada. Todas las pistas con <code>pump</code> respiran a la vez. Con un sample, <code>dist</code>, <code>crush</code> y <code>pump</code> juntos dan el sonido sucio de un tema que se derrite dentro del gabber.</p>
+<pre class="code" data-lang="text"><code>bass = synth saw lpf 900 gain 0.5
+lead = synth square hpf 400 delay 0.3 reverb 0.2
+
+drop 16:
+  bass C1 C1 G0 C1 dist 0.3     # dist y pan sí valen aquí
+  lead C4 G4 pan 0.4</code></pre>
+<p>Poner un efecto en una línea de patrón es un error, y el mensaje dice dónde va:</p>
+<pre class="code" data-lang="text"><code>error: `reverb` se aplica a toda la pista, no a una línea
+ --&gt; track.cicada:5:12
+  = ayuda: ponlo donde declaras el sonido, por ejemplo: `bass = synth saw reverb 0.5`</code></pre>
+<p>Todos los sonidos integrados están nivelados para que <code>gain 1</code> suene parecido en todos, con el kick como elemento más fuerte. Un sample a <code>gain 1</code> queda a la altura del kick: un tema importado se oye sin tener que subirlo.</p>
+<h2 id="patrones"><a class="anchor" href="#patrones">Patrones</a></h2>
+<div class="table"><table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody><tr><td><code>x</code></td><td>golpe (velocidad 0.8)</td></tr><tr><td><code>X</code></td><td>golpe acentuado (velocidad 1.0)</td></tr><tr><td><code>?</code></td><td>golpe con probabilidad <code>prob</code></td></tr><tr><td><code>.</code> o <code>~</code></td><td>silencio</td></tr><tr><td><code>C1</code>, <code>F#2</code>, <code>Bb0</code></td><td>nota (<code>C4</code> = 60 en MIDI)</td></tr><tr><td><code>0</code>, <code>1</code>, <code>2</code>…</td><td>trozo de un sample troceado</td></tr><tr><td><code>[ … ]</code></td><td>grupo: ocupa un paso y se subdivide por dentro</td></tr><tr><td><code>a*n</code></td><td>repite <code>a</code> n veces dentro de su paso</td></tr><tr><td><code>&lt; … &gt;</code></td><td>ocupa un paso, y en cada ciclo suena el siguiente elemento</td></tr></tbody></table></div>
+<p>En los golpes cada carácter es un paso, así que <code>x.x.</code> son cuatro pasos. Las notas y los trozos se separan con espacios (<code>0...</code> es el trozo 0 y tres silencios). Un patrón no puede mezclar golpes y notas, ni trozos y notas.</p>
+<pre class="code" data-lang="text"><code>kick  x x x [x x]      # el último paso se divide en dos
+hat   x*16             # 16 golpes por ciclo
+bass  C1 ~ [C1 C2] G0
+kick  [x.]*4           # * sobre varios pasos necesita un grupo
+bass  &lt;C1 G0&gt;          # un ciclo C1, el siguiente G0
+kick  &lt;x... x.x.&gt;      # cada palabra es un compás entero
+tema  &lt;0 1 2 3&gt;        # un trozo por ciclo: el tema suena de corrido</code></pre>
+<p>Dentro de <code>&lt; &gt;</code> cada elemento es un compás entero: una palabra de golpes, una nota, un trozo o un grupo <code>[ ]</code>. Empieza de nuevo con cada sección. Se pueden anidar: <code>&lt;a &lt;b c&gt;&gt;</code> suena a, b, a, c.</p>
+<h2 id="samples"><a class="anchor" href="#samples">Samples</a></h2>
+<p>Un sample es un archivo de audio: un golpe grabado o un tema entero. Lee wav, mp3, flac, ogg y m4a, en mono o en estéreo. En Studio, el botón <strong>importar</strong> (o arrastrar el archivo a la ventana) deja elegir el tramo escuchándolo, los trozos y el tempo; luego lo copia a <code>sonidos/</code>, junto a la pieza, y escribe su declaración.</p>
+<pre class="code" data-lang="text"><code>tema = sample &quot;sonidos/tema.mp3&quot; desde 62.5 hasta 70 trozos 8 bpm 128
+
+drop 16:
+  kick X...x...X...x... dist 0.9
+  tema 0 1 2 3 [4 4] 5 ~ 7</code></pre>
+<p>Qué parte suena y cómo, en la declaración:</p>
+<div class="table"><table><thead><tr><th>Modificador</th><th>Rango</th><th>Por defecto</th><th>Efecto</th></tr></thead><tbody><tr><td><code>desde</code></td><td>0 o más, en segundos</td><td>0</td><td>Dónde empieza el tramo</td></tr><tr><td><code>hasta</code></td><td>después de <code>desde</code></td><td>el final</td><td>Dónde acaba</td></tr><tr><td><code>trozos</code></td><td>1 a 64</td><td>1</td><td>Parte el tramo en trozos iguales, del 0 al n-1</td></tr><tr><td><code>bpm</code></td><td>20 a 400</td><td>—</td><td>El tempo original: el sample se acelera o se frena hasta el de la pieza</td></tr><tr><td><code>velocidad</code></td><td>0.25 a 4</td><td>1</td><td>Más rápido y más agudo, o al revés: 2 es una octava arriba y la mitad de largo</td></tr><tr><td><code>ciclos</code></td><td>0.25 a 256</td><td>—</td><td>El tramo dura exactamente tantos ciclos de la pieza. Manda sobre <code>bpm</code></td></tr></tbody></table></div>
+<p><strong>Un tema de corrido.</strong> Un patrón dura un ciclo, así que <code>tema x</code> vuelve a empezar el tramo en cada compás. Para que suene seguido, se trocea en un trozo por compás y se recorren con <code>&lt; &gt;</code>; <code>ciclos</code> hace que cada trozo dure justo un ciclo:</p>
+<pre class="code" data-lang="text"><code>tema = sample &quot;sonidos/tema.m4a&quot; desde 68.34 hasta 94.92 ciclos 16 trozos 16
+tema &lt;0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15&gt;</code></pre>
+<p>El importador lo escribe solo con la opción <em>por compás</em>. Los trozos seguidos se funden entre sí sin bache.</p>
+<p>Y en el patrón:</p>
+<ul><li><code>x</code>, <code>X</code>, <code>?</code> tocan el tramo entero.</li><li><code>0</code>, <code>1</code>, <code>2</code>… tocan un trozo. Hacen falta <code>trozos</code>; pedir uno que no existe es un error que dice cuántos hay.</li><li>Una nota toca el tramo a otra altura: <code>C4</code> es la original, <code>C5</code> una octava más aguda y el doble de rápida.</li></ul>
+<p><strong>Cada golpe corta al anterior de su pista</strong>, con un fundido de 4 ms, como en un sampler: trocear un tema no amontona voces. Los bordes de un trozo llevan el mismo fundido para que no chasqueen.</p>
+<p><code>check</code> avisa si el archivo no existe, si no se puede leer o si el tramo empieza después de su final.</p>
+<h2 id="visuales"><a class="anchor" href="#visuales">Visuales</a></h2>
+<p>Cada pista se ve sin escribir nada: el motor visual elige según su sonido.</p>
+<div class="table"><table><thead><tr><th>Sonido</th><th>Dibuja</th></tr></thead><tbody><tr><td><code>kick</code></td><td><code>onda</code>: un anillo que se abre con cada golpe y empuja la cámara</td></tr><tr><td><code>snare</code></td><td><code>corte</code>: bandas de la imagen que se desplazan</td></tr><tr><td><code>hat</code></td><td><code>chispas</code></td></tr><tr><td><code>synth</code> grave (bajo C3)</td><td><code>liquido</code>: la imagen ondula, más con cada nota</td></tr><tr><td><code>synth</code> agudo</td><td><code>caleidoscopio</code>, <code>espiral</code>, <code>mandala</code> o <code>plasma</code>, uno distinto para cada synth</td></tr></tbody></table></div>
+<p><strong>Cada pieza se ve distinta.</strong> De su <code>seed</code>, su título y los nombres de sus pistas y secciones salen una paleta de tres colores de luz negra y un fondo para cada sección, sin repetir mientras queden: la intro elige entre <code>tunel</code>, <code>flor</code>, <code>niebla</code>, <code>aceite</code> e <code>hipnosis</code>; el build, entre <code>rejilla</code>, <code>portal</code>, <code>tunel</code>, <code>cubos</code> e <code>hipnosis</code>; el drop, entre <code>rayos</code>, <code>fractal</code>, <code>hiperespacio</code>, <code>portal</code>, <code>cubos</code> y <code>aceite</code>; el break, entre <code>niebla</code>, <code>flor</code>, <code>aceite</code> e <code>hipnosis</code>. Cambiar la <code>seed</code> lo cambia todo; la misma pieza se ve siempre igual.</p>
+<p><strong>La imagen no se queda quieta.</strong> Cada 4 ciclos la cámara cambia de ángulo, de distancia y a veces de tono; en las secciones fuertes (<code>energy</code> 0.6 o más) puede además plegarse en espejo. Los drops dejan estela aunque no lleven <code>eco</code>.</p>
+<p>Los fondos: <code>tunel</code>, <code>rejilla</code> (acelera hasta el final de la sección), <code>rayos</code>, <code>niebla</code>, <code>fractal</code> (un conjunto de Julia que se transforma), <code>hiperespacio</code> (un vuelo por una nebulosa fractal), <code>flor</code> (la flor de la vida, también <code>geometria</code>), <code>portal</code> (un túnel cubierto de geometría sagrada), <code>aceite</code> (manchas de aceite y tinta, como un light show), <code>cubos</code> (un vuelo entre cubos de neón) e <code>hipnosis</code> (anillos que se interfieren). Cada uno usa el color de la sección y otro que contrasta.</p>
+<p>Con <code>ver</code> se decide a mano:</p>
+<pre class="code" data-lang="text"><code>ver kick  onda roja          # una pista, en toda la pieza
+ver drop  rayos violeta      # todas las secciones que se llaman drop
+ver tunel                    # el fondo de toda la pieza
+
+drop2 16:
+  ver tunel cian             # el fondo, solo en esta sección
+  ver kick texto &quot;GABBER&quot;    # una pista, solo en esta sección
+  kick X.x.X.x.X.x.X.[xx]</code></pre>
+<p>Varias líneas pueden ir juntas en un bloque <code>visual:</code>, sin repetir <code>ver</code>:</p>
+<pre class="code" data-lang="text"><code>visual:
+  kick  onda roja
+  bajo  liquido
+  break niebla azul</code></pre>
+<div class="table"><table><thead><tr><th>Para</th><th>Formas</th></tr></thead><tbody><tr><td>Pistas</td><td><code>onda</code>, <code>zoom</code>, <code>corte</code>, <code>chispas</code>, <code>anillo</code>, <code>caleidoscopio</code>, <code>liquido</code>, <code>espiral</code>, <code>plasma</code>, <code>mandala</code>, <code>texto &quot;…&quot;</code>, <code>nada</code></td></tr><tr><td>Secciones</td><td><code>tunel</code>, <code>rejilla</code>, <code>rayos</code>, <code>niebla</code>, <code>fractal</code>, <code>hiperespacio</code>, <code>flor</code>, <code>portal</code>, <code>aceite</code>, <code>cubos</code>, <code>hipnosis</code>, <code>nada</code></td></tr></tbody></table></div>
+<p>El color es opcional: <code>rojo</code>, <code>naranja</code>, <code>amarillo</code>, <code>verde</code>, <code>cian</code>, <code>azul</code>, <code>violeta</code>, <code>rosa</code> o <code>blanco</code>. Concuerda como en español (<code>onda roja</code>, <code>rayos rojos</code>) y <code>túnel</code> vale con o sin tilde. Sin color, la pista usa el de la paleta de la pieza.</p>
+<p>Si hay varias líneas para lo mismo, gana la más concreta: lo que dice una sección de sí misma, después lo que se dice de su nombre y por último el fondo de toda la pieza. <code>ver</code> no cambia el sonido: editar visuales no obliga a renderizar el audio otra vez.</p>
+<h2 id="cadenas-de-visuales"><a class="anchor" href="#cadenas-de-visuales">Cadenas de visuales</a></h2>
+<p>Para ir más allá de las formas hechas, un fondo se puede armar paso a paso, como en Hydra (lo que usa Strudel): una <strong>fuente</strong> en la primera línea y, debajo, lo que le pasa, un paso por línea.</p>
+<pre class="code" data-lang="text"><code>visual drop:
+  rayas 20                # fuente
+  caleido [4 6 8 12]      # un valor por paso del ciclo
+  gira kick*0.1 0.05      # salta con el kick y gira despacio
+  ondula ruido 0.2        # otra fuente deforma la imagen
+  color violeta
+  eco 0.9 0.02            # estelas</code></pre>
+<p><code>visual drop:</code> vale para todas las secciones que se llaman <code>drop</code>, y <code>visual todo:</code> para toda la pieza. Una cadena hace de fondo: las formas de las pistas (<code>ver kick onda</code>) siguen dibujándose encima.</p>
+<h3 id="valores"><a class="anchor" href="#valores">Valores</a></h3>
+<p>Cada número de un paso puede ser:</p>
+<div class="table"><table><thead><tr><th>Valor</th><th>Ejemplo</th><th>Qué hace</th></tr></thead><tbody><tr><td>Un número</td><td><code>caleido 6</code></td><td>Fijo</td></tr><tr><td>Un patrón</td><td><code>caleido [4 6 8 12]</code></td><td>Reparte el ciclo en pasos, como un patrón de notas, y toma el valor del paso en que va</td></tr><tr><td>Una pista</td><td><code>gira kick*0.1</code></td><td>Lo que pega la pista ahora, de 0 a 1, por el factor (sin factor, por 1)</td></tr></tbody></table></div>
+<p>Lo que no se escribe toma su valor por defecto. Las pistas mueven la imagen; no la convierten en un medidor del sonido.</p>
+<h3 id="pasos"><a class="anchor" href="#pasos">Pasos</a></h3>
+<div class="table"><table><thead><tr><th>Paso</th><th>Valores (por defecto)</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>rayas</code></td><td>frecuencia (20), velocidad (0.1)</td><td>Fuente: rayas de colores que se desplazan</td></tr><tr><td><code>ruido</code></td><td>escala (4), velocidad (0.2)</td><td>Fuente: ruido suave en grises</td></tr><tr><td><code>celdas</code></td><td>escala (5), velocidad (0.3)</td><td>Fuente: celdas que respiran</td></tr><tr><td><code>forma</code></td><td>lados (3), tamaño (0.3)</td><td>Fuente: un polígono relleno</td></tr><tr><td><code>degradado</code></td><td>velocidad (0.1)</td><td>Fuente: un degradado de color</td></tr><tr><td><code>tunel</code>, <code>portal</code>, <code>flor</code>…</td><td>—</td><td>Fuente: cualquier fondo de <code>ver</code></td></tr><tr><td><code>gira</code></td><td>vueltas (0), velocidad (0.05)</td><td>Gira la imagen; la velocidad es en vueltas por segundo</td></tr><tr><td><code>zoom</code></td><td>cantidad (0.5)</td><td>Acerca: 1 es el doble</td></tr><tr><td><code>repite</code></td><td>x (3), y (3)</td><td>Repite la imagen en mosaico</td></tr><tr><td><code>caleido</code></td><td>lados (6)</td><td>Caleidoscopio de tantos espejos</td></tr><tr><td><code>pixel</code></td><td>tamaño (40)</td><td>Pixela: tantos bloques de alto</td></tr><tr><td><code>desliza</code></td><td>x (0.05), y (0)</td><td>Desplaza la imagen, por segundo</td></tr><tr><td><code>ondula</code></td><td>fuente, cantidad (0.1)</td><td>Otra fuente deforma la imagen</td></tr><tr><td><code>color</code></td><td>nombre, o rojo, verde y azul (1, 1, 1)</td><td>Tiñe: <code>color violeta</code>, <code>color 1 0.5 0</code></td></tr><tr><td><code>tono</code></td><td>cantidad (0.1)</td><td>Gira los colores, en vueltas; sobre grises no cambia nada</td></tr><tr><td><code>satura</code></td><td>cantidad (2)</td><td>Más o menos color; 0 es blanco y negro</td></tr><tr><td><code>contraste</code></td><td>cantidad (1.5)</td><td>Separa claros de oscuros</td></tr><tr><td><code>brillo</code></td><td>cantidad (0.2)</td><td>Suma luz</td></tr><tr><td><code>invierte</code></td><td>—</td><td>Negativo</td></tr><tr><td><code>suma</code></td><td>fuente, cantidad (0.5)</td><td>Suma otra fuente</td></tr><tr><td><code>mezcla</code></td><td>fuente, cantidad (0.5)</td><td>Funde con otra fuente</td></tr><tr><td><code>multiplica</code></td><td>fuente, cantidad (1)</td><td>Multiplica por otra fuente</td></tr><tr><td><code>diferencia</code></td><td>fuente, cantidad (1)</td><td>La diferencia con otra fuente</td></tr><tr><td><code>eco</code></td><td>cantidad (0.9), zoom (0.02), giro (0)</td><td>Estelas: el frame anterior, acercado y girado, se queda debajo</td></tr></tbody></table></div>
+<p>Los pasos que mueven la imagen (<code>gira</code>, <code>zoom</code>, <code>repite</code>, <code>caleido</code>, <code>pixel</code>, <code>desliza</code>, <code>ondula</code>) actúan sobre todo lo que dibuja la cadena; los de color y mezcla, en el orden en que se escriben. La fuente que acompaña a <code>ondula</code> o a una mezcla usa sus valores por defecto.</p>
+<h3 id="eco-y-determinismo"><a class="anchor" href="#eco-y-determinismo">Eco y determinismo</a></h3>
+<p>El eco es lo único que depende del frame anterior. Al exportar, los frames van seguidos desde el principio, así que el vídeo siempre sale igual. Al saltar a un momento (en Studio, con <code>cicada frame</code> o en la galería) se pinta antes el segundo previo, para que lo que se ve coincida con el vídeo.</p>
+<h3 id="prioridad"><a class="anchor" href="#prioridad">Prioridad</a></h3>
+<p>Si varias líneas le ponen fondo a la misma sección, gana la más concreta: lo que la sección dice de sí misma con <code>ver</code>, después <code>visual drop:</code>, <code>ver drop …</code>, <code>visual todo:</code> y por último <code>ver …</code> para toda la pieza.</p>
+<h2 id="aleatoriedad-determinista"><a class="anchor" href="#aleatoriedad-determinista">Aleatoriedad determinista</a></h2>
+<p>Cada <code>?</code> se decide con un hash, no con un generador secuencial:</p>
+<pre class="code" data-lang="text"><code>hash(seed, pista, ciclo, paso) → [0, 1)</code></pre>
+<p>Por eso empezar a reproducir desde el ciclo 40, renderizar offline o recargar en vivo dan exactamente el mismo resultado.</p>
+<h2 id="errores"><a class="anchor" href="#errores">Errores</a></h2>
+<p><code>cicada check</code> señala el problema con línea, columna y una ayuda:</p>
+<pre class="code" data-lang="text"><code>error: `z` no es válido en un patrón
+ --&gt; track.cicada:3:8
+  |
+3 | kick x.z.
+  |        ^
+  = ayuda: golpes: x X ? .  ·  notas: C1 F#2 Bb0  ·  silencio: ~</code></pre>
+<h2 id="pendiente"><a class="anchor" href="#pendiente">Pendiente</a></h2>
+<ul><li>Transformaciones: <code>rev</code>, <code>fast</code>, <code>slow</code>, <code>every</code>, <code>euclid(3,8)</code></li><li>Automatización de parámetros dentro de una sección</li><li>Más efectos: bitcrush, chorus, filtro con resonancia</li></ul>
+</main>
+<aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#tiempo">Tiempo</a></li><li class="l2"><a href="#tipos-de-linea">Tipos de línea</a></li><li class="l3"><a href="#ajustes">Ajustes</a></li><li class="l3"><a href="#datos-de-la-pieza">Datos de la pieza</a></li><li class="l3"><a href="#importar-una-paleta">Importar una paleta</a></li><li class="l3"><a href="#sonidos">Sonidos</a></li><li class="l3"><a href="#secciones">Secciones</a></li><li class="l3"><a href="#modificadores">Modificadores</a></li><li class="l2"><a href="#patrones">Patrones</a></li><li class="l2"><a href="#samples">Samples</a></li><li class="l2"><a href="#visuales">Visuales</a></li><li class="l2"><a href="#cadenas-de-visuales">Cadenas de visuales</a></li><li class="l3"><a href="#valores">Valores</a></li><li class="l3"><a href="#pasos">Pasos</a></li><li class="l3"><a href="#eco-y-determinismo">Eco y determinismo</a></li><li class="l3"><a href="#prioridad">Prioridad</a></li><li class="l2"><a href="#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li class="l2"><a href="#errores">Errores</a></li><li class="l2"><a href="#pendiente">Pendiente</a></li></ul></aside>
+</div>
+<script src="manual.js"></script>
+</body>
+</html>

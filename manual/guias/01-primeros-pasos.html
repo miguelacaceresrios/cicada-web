@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primeros pasos · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../../">cicada</a>
+  <ul>
+    <li><a href="../">Empezar</a></li>
+  </ul>
+  <details open><summary>Guías</summary><ul><li><a class="on" href="../guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="../guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="../guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="../guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="../guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="../guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="../guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="../guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details><summary>Lenguaje</summary><ul><li><a href="../lenguaje.html">Todo en una página</a></li><li><a href="../lenguaje.html#tiempo">Tiempo</a></li><li><a href="../lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="../lenguaje.html#patrones">Patrones</a></li><li><a href="../lenguaje.html#samples">Samples</a></li><li><a href="../lenguaje.html#visuales">Visuales</a></li><li><a href="../lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="../lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="../lenguaje.html#errores">Errores</a></li><li><a href="../lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<p class="eyebrow">guía 01</p><h1>Primeros pasos</h1>
+<p>En cinco minutos tienes un kick sonando a 200. Sin teclados ni piano roll: solo <code>x</code> y puntos.</p>
+<figure class="shot"><img src="img/01.jpg" alt="Un patrón de kick, snare y hat sonando en CICADA" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></figure>
+<h2 id="tu-primer-kick"><a class="anchor" href="#tu-primer-kick">Tu primer kick</a></h2>
+<p>Una <code>x</code> es un golpe y un <code>.</code> es silencio. Toda la línea dura un compás: aquí hay dieciséis pasos y cuatro golpes, el bombo de siempre.</p>
+<pre class="code" data-lang="cicada"><code>bpm 175
+length 4
+
+kick x...x...x...x...</code></pre>
+<blockquote><span class="tag">prueba</span>Cambia la primera <code>x</code> por <code>X</code> (mayúscula): ese golpe pega más fuerte. Lo que escribes se oye al momento, sin parar la música.</blockquote>
+<h2 id="monta-la-bateria"><a class="anchor" href="#monta-la-bateria">Monta la batería</a></h2>
+<p><code>kick</code>, <code>snare</code> y <code>hat</code> ya vienen listos, no hay que crearlos. Cada línea es una pista y todas suenan a la vez, como los canales de una caja de ritmos.</p>
+<pre class="code" data-lang="cicada"><code>bpm 175
+length 4
+
+kick   x...x...x...x...
+snare  ....x.......x...
+hat    ..x...x...x...x.</code></pre>
+<blockquote><span class="tag">prueba</span>Pon el kick en <code>x.x.x.x.x.x.x.x.</code>: el doble de golpes y la pista entera se acelera.</blockquote>
+<h2 id="fuerte-flojo-y-a-veces"><a class="anchor" href="#fuerte-flojo-y-a-veces">Fuerte, flojo y a veces</a></h2>
+<p><code>X</code> es un acento y <code>?</code> es un golpe que a veces suena y a veces no. Con eso el hat deja de sonar a metrónomo.</p>
+<pre class="code" data-lang="cicada"><code>bpm 175
+length 4
+
+kick   X...x...X...x...
+snare  ....x.......x...
+hat    x?x?x?x?x?x?x?x?</code></pre>
+<blockquote><span class="tag">prueba</span>Pon <code>?</code> en el kick y escucha cómo tropieza.</blockquote>
+<h2 id="subele"><a class="anchor" href="#subele">Súbele</a></h2>
+<p><code>bpm</code> es la velocidad. El hardcore va de 160 a 180, el gabber de 180 a 200 y el hakken pasa de 200 sin pedir permiso.</p>
+<pre class="code" data-lang="cicada"><code>bpm 210
+length 4
+
+kick   X...x...X...x...
+snare  ....x.......x...
+hat    x?x?x?x?x?x?x?x?</code></pre>
+<blockquote><span class="tag">prueba</span>Prueba 150 y luego 230: todo se mueve junto.</blockquote><nav class="pager"><span></span><a href="02-notas-y-sonidos.html">Notas y sonidos ›</a></nav>
+</main>
+<aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#tu-primer-kick">Tu primer kick</a></li><li class="l2"><a href="#monta-la-bateria">Monta la batería</a></li><li class="l2"><a href="#fuerte-flojo-y-a-veces">Fuerte, flojo y a veces</a></li><li class="l2"><a href="#subele">Súbele</a></li></ul></aside>
+</div>
+<script src="../manual.js"></script>
+</body>
+</html>

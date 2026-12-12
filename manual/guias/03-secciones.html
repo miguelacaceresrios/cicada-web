@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secciones · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../../">cicada</a>
+  <ul>
+    <li><a href="../">Empezar</a></li>
+  </ul>
+  <details open><summary>Guías</summary><ul><li><a href="../guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a class="on" href="../guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="../guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="../guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="../guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="../guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="../guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="../guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details><summary>Lenguaje</summary><ul><li><a href="../lenguaje.html">Todo en una página</a></li><li><a href="../lenguaje.html#tiempo">Tiempo</a></li><li><a href="../lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="../lenguaje.html#patrones">Patrones</a></li><li><a href="../lenguaje.html#samples">Samples</a></li><li><a href="../lenguaje.html#visuales">Visuales</a></li><li><a href="../lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="../lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="../lenguaje.html#errores">Errores</a></li><li><a href="../lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<p class="eyebrow">guía 03</p><h1>Secciones</h1>
+<p>Un tema no es un loop: sube, revienta y respira. Aquí lo partes en intro, build, drop y break.</p>
+<figure class="shot"><img src="img/03.jpg" alt="Un drop con su fondo y la línea de tiempo de secciones" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></figure>
+<h2 id="las-partes-del-tema"><a class="anchor" href="#las-partes-del-tema">Las partes del tema</a></h2>
+<p>Una sección es un nombre, cuántos compases dura y dos puntos. Lo que suena en ella va debajo, con dos espacios delante.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+
+intro 2:
+  kick x...x...x...x...
+
+drop 4:
+  kick  X...x...X...x...
+  snare ....x.......x...</code></pre>
+<blockquote><span class="tag">prueba</span>Mira la línea de tiempo abajo: cada parte tiene su color y un clic te lleva a ella.</blockquote>
+<h2 id="energia"><a class="anchor" href="#energia">Energía</a></h2>
+<p><code>energy</code> va de 0 a 1 y dice cuánto empuja esa parte: lo calmado que está el break o lo que revienta el drop. Las visuales se aceleran y se encienden con ella.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+
+intro 2:
+  energy 0.2
+  kick x...x...x...x...
+
+drop 4:
+  energy 1
+  kick  X...x...X...x... dist 0.85
+  snare ....x.......x...</code></pre>
+<blockquote><span class="tag">prueba</span>Baja la energía del drop a 0.3 y mira cómo se apaga la imagen.</blockquote>
+<h2 id="lo-que-suena-siempre"><a class="anchor" href="#lo-que-suena-siempre">Lo que suena siempre</a></h2>
+<p>Una línea fuera de las secciones suena en todas. Perfecto para el hat que no para nunca.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+
+hat x?x?x?x?x?x?x?x? gain 0.5
+
+intro 2:
+  kick x...x...x...x...
+
+drop 4:
+  kick  X...x...X...x...
+  snare ....x.......x...</code></pre>
+<blockquote><span class="tag">prueba</span>Mete el hat dentro del drop: la intro se queda desnuda.</blockquote>
+<h2 id="un-tema-entero"><a class="anchor" href="#un-tema-entero">Un tema entero</a></h2>
+<p><code>intro</code>, <code>build</code>, <code>drop</code>, <code>break</code> y <code>outro</code> le dicen a CICADA qué es cada parte, y cada una se ve distinta. <code>drop2</code> también cuenta como drop.</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+
+bajo = synth saw gain 0.5 lpf 900
+
+hat x?x?x?x?x?x?x?x? gain 0.5
+
+intro 4:
+  energy 0.3
+  kick x...x...x...x...
+
+build 4:
+  energy 0.6
+  kick  x...x...x...x...
+  snare ....x.......[xx]x
+  bajo  C1 ~ C1 ~
+
+drop 8:
+  energy 1
+  kick  X...x...X...x... dist 0.85
+  snare ....x.......x...
+  bajo  C1 C1 G0 C1
+
+break 4:
+  energy 0.2
+  bajo C2 ~ G1 ~</code></pre>
+<blockquote><span class="tag">prueba</span>Con <code>Ctrl+L</code> repites en bucle la parte que suena, para pulirla sin volver al principio.</blockquote><nav class="pager"><a href="02-notas-y-sonidos.html">‹ Notas y sonidos</a><a href="04-efectos.html">Efectos ›</a></nav>
+</main>
+<aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#las-partes-del-tema">Las partes del tema</a></li><li class="l2"><a href="#energia">Energía</a></li><li class="l2"><a href="#lo-que-suena-siempre">Lo que suena siempre</a></li><li class="l2"><a href="#un-tema-entero">Un tema entero</a></li></ul></aside>
+</div>
+<script src="../manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empezar · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../">cicada</a>
+  <ul>
+    <li><a class="on" href="">Empezar</a></li>
+  </ul>
+  <details open><summary>Guías</summary><ul><li><a href="guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details><summary>Lenguaje</summary><ul><li><a href="lenguaje.html">Todo en una página</a></li><li><a href="lenguaje.html#tiempo">Tiempo</a></li><li><a href="lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="lenguaje.html#patrones">Patrones</a></li><li><a href="lenguaje.html#samples">Samples</a></li><li><a href="lenguaje.html#visuales">Visuales</a></li><li><a href="lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="lenguaje.html#errores">Errores</a></li><li><a href="lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<figure class="hero"><img src="../lana/entera.webp" width="800" height="640" alt="Una cigarra de lana verde, con alas de punto amarillo, recién salida de su muda, sobre un estallido de fieltro rosa"></figure>
+<h1>Manual</h1>
+<p class="lead">CICADA es un lenguaje para escribir hardcore, gabber y hakken como texto. Lo escribes, suena al momento, se ve con visuales que siguen la música y sale en WAV o en vídeo.</p>
+
+<h2 id="instalar"><a class="anchor" href="#instalar">Instalar</a></h2>
+<p>Descarga <a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">cicada-setup.exe</a> y ábrelo: es un instalador normal, sin permisos de administrador. Si Windows lo detiene, pulsa <em>Más información</em> y luego <em>Ejecutar de todas formas</em>. Después Studio se actualiza solo.</p>
+
+<h2 id="primera-pieza"><a class="anchor" href="#primera-pieza">Tu primera pieza</a></h2>
+<p>Abre CICADA Studio, pulsa <code>Ctrl+N</code>, pega esto y dale a <code>F5</code>:</p>
+<pre class="code" data-lang="cicada"><code>bpm 190
+length 4
+
+kick  X...x...X...x... dist 0.9
+snare ....x.......x...
+hat   x?x?x?x?x?x?x?x? gain 0.5</code></pre>
+<p>Cada línea es una pista. <code>x</code> es un golpe, <code>X</code> un golpe fuerte, <code>?</code> uno que a veces suena y <code>.</code> un silencio. Los pasos se reparten a lo largo de un compás. Cambia algo y se oye al instante.</p>
+
+<h2 id="guias"><a class="anchor" href="#guias">Guías</a></h2>
+<p>Paso a paso, de la primera pieza al diseño de sonido. Son las mismas que hay dentro de Studio.</p>
+<div class="cards"><a class="card" href="guias/01-primeros-pasos.html"><span class="num">01</span><strong>Primeros pasos</strong><span>En cinco minutos tienes un kick sonando a 200. Sin teclados ni piano roll: solo <code>x</code> y puntos.</span></a><a class="card" href="guias/02-notas-y-sonidos.html"><span class="num">02</span><strong>Notas y sonidos</strong><span>Un bajo que empuja y un lead que se queda en la cabeza. Aquí creas tus sintes y les pones notas.</span></a><a class="card" href="guias/03-secciones.html"><span class="num">03</span><strong>Secciones</strong><span>Un tema no es un loop: sube, revienta y respira. Aquí lo partes en intro, build, drop y break.</span></a><a class="card" href="guias/04-efectos.html"><span class="num">04</span><strong>Efectos</strong><span>De un bombo limpio a un kick que rompe los altavoces. Filtros, distorsión, eco, sala y estéreo.</span></a><a class="card" href="guias/05-azar.html"><span class="num">05</span><strong>Azar</strong><span>Que el patrón respire como si lo tocara alguien, pero que tu tema suene igual cada vez que lo pongas.</span></a><a class="card" href="guias/06-visuales.html"><span class="num">06</span><strong>Visuales</strong><span>Tu tema también se ve. Cada pista mueve algo en pantalla y cada sección tiene su mundo, sin que escribas nada. Aquí aprendes a decidirlo tú.</span></a><a class="card" href="guias/07-cadenas.html"><span class="num">07</span><strong>Cadenas</strong><span>Para cuando los fondos de serie se te quedan cortos: arma el tuyo pieza a pieza, como en un live de visuales.</span></a><a class="card" href="guias/08-samples.html"><span class="num">08</span><strong>Samples</strong><span>La vieja escuela del gabber: coges un tema que todos conocen, lo aceleras a 190 y lo destrozas. Aquí se hace en cuatro líneas.</span></a><a class="card" href="guias/09-sonido.html"><span class="num">09</span><strong>Diseño de sonido</strong><span>El kick de tu género, el supersaw de hardstyle, la 303 que chilla. Aquí afinas cada sonido hasta que sea el tuyo.</span></a></div>
+
+<h2 id="studio"><a class="anchor" href="#studio">Atajos de Studio</a></h2>
+<div class="table"><table><thead><tr><th>Tecla</th><th>Qué hace</th></tr></thead><tbody>
+<tr><td><code>F5</code></td><td>Reproducir o pausar</td></tr>
+<tr><td><code>Ctrl+S</code></td><td>Guardar</td></tr>
+<tr><td><code>Ctrl+N</code></td><td>Pieza nueva, en otra pestaña</td></tr>
+<tr><td><code>Ctrl+O</code></td><td>Abrir una pieza</td></tr>
+<tr><td><code>Ctrl+W</code></td><td>Cerrar la pestaña</td></tr>
+<tr><td><code>Ctrl+Tab</code></td><td>Pasar a la pestaña siguiente</td></tr>
+<tr><td><code>F1</code></td><td>Abrir o cerrar las guías</td></tr>
+</tbody></table></div>
+<p>Cerrar Studio nunca pierde nada: lo que no hayas guardado vuelve tal cual al abrirlo.</p>
+
+<h2 id="audio"><a class="anchor" href="#audio">Traer audio</a></h2>
+<p>Con <em>importar</em> traes un archivo (wav, mp3, flac, ogg o m4a) o un enlace de YouTube, SoundCloud o Bandcamp. En el importador eliges el tramo, detectas el tempo y lo troceas; luego lo tocas con <code>sample</code>. La guía <a href="guias/08-samples.html">Samples</a> lo cuenta paso a paso.</p>
+
+<h2 id="exportar"><a class="anchor" href="#exportar">Exportar</a></h2>
+<p><em>exportar</em> saca la pieza en WAV, o en MP4 con las visuales. Para el vídeo hace falta FFmpeg, y Studio ofrece instalarlo si no está.</p>
+
+<h2 id="terminal"><a class="anchor" href="#terminal">Desde la terminal</a></h2>
+<p>Si al instalar marcaste usar <code>cicada</code> desde la terminal:</p>
+<div class="table"><table><thead><tr><th>Comando</th><th>Qué hace</th></tr></thead><tbody>
+<tr><td><code>cicada check pieza.cicada</code></td><td>Comprueba la pieza y la resume, sin generar audio</td></tr>
+<tr><td><code>cicada play pieza.cicada</code></td><td>La reproduce</td></tr>
+<tr><td><code>cicada render pieza.cicada -o pieza.wav</code></td><td>La guarda en WAV</td></tr>
+<tr><td><code>cicada video pieza.cicada</code></td><td>Vídeo MP4 con visuales (necesita FFmpeg)</td></tr>
+<tr><td><code>cicada frame pieza.cicada</code></td><td>Un fotograma del vídeo, para ver cómo queda</td></tr>
+</tbody></table></div>
+
+<h2 id="lenguaje"><a class="anchor" href="#lenguaje">El lenguaje entero</a></h2>
+<p>Todo lo que entiende CICADA, con sus rangos y sus valores por defecto, está en <a href="lenguaje.html">una sola página</a>: tiempo, sonidos y estilos, forma del sonido, efectos, patrones, samples y visuales.</p>
+
+</main>
+
+</div>
+<script src="manual.js"></script>
+</body>
+</html>

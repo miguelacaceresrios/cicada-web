@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visuales · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../../">cicada</a>
+  <ul>
+    <li><a href="../">Empezar</a></li>
+  </ul>
+  <details open><summary>Guías</summary><ul><li><a href="../guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="../guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="../guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="../guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a class="on" href="../guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="../guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="../guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="../guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details><summary>Lenguaje</summary><ul><li><a href="../lenguaje.html">Todo en una página</a></li><li><a href="../lenguaje.html#tiempo">Tiempo</a></li><li><a href="../lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="../lenguaje.html#patrones">Patrones</a></li><li><a href="../lenguaje.html#samples">Samples</a></li><li><a href="../lenguaje.html#visuales">Visuales</a></li><li><a href="../lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="../lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="../lenguaje.html#errores">Errores</a></li><li><a href="../lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<p class="eyebrow">guía 06</p><h1>Visuales</h1>
+<p>Tu tema también se ve. Cada pista mueve algo en pantalla y cada sección tiene su mundo, sin que escribas nada. Aquí aprendes a decidirlo tú.</p>
+<figure class="shot"><img src="img/06.jpg" alt="Visuales de CICADA: un fractal de colores en pleno drop" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></figure>
+<h2 id="cada-pista-se-ve"><a class="anchor" href="#cada-pista-se-ve">Cada pista se ve</a></h2>
+<p>Sin escribir nada, el kick lanza ondas, el snare corta la imagen, el hat echa chispas, el bajo la hace ondular y los sintes agudos la vuelven caleidoscopio, espiral o mandala. Cada tema saca su propia paleta, y cada pocos compases la cámara gira, se acerca o se pliega en espejo.</p>
+<pre class="code" data-lang="cicada"><code>bpm 195
+length 8
+
+plomo = synth square gain 0.28 hpf 450
+
+kick  X...x...X...x... dist 0.85
+snare ....x.......x...
+hat   x?x?x?x?x?x?x?x? gain 0.5
+plomo C4 [D#4 D4] G4 [C5 G4]</code></pre>
+<blockquote><span class="tag">prueba</span>Quita una pista y mira qué desaparece.</blockquote>
+<h2 id="elige-la-forma"><a class="anchor" href="#elige-la-forma">Elige la forma</a></h2>
+<p><code>ver pista forma</code> decide qué dibuja una pista, y puedes añadirle un color.</p>
+<ul><li>formas: <code>onda</code>, <code>zoom</code>, <code>corte</code>, <code>chispas</code>, <code>anillo</code>, <code>caleidoscopio</code>, <code>liquido</code>, <code>espiral</code>, <code>plasma</code>, <code>mandala</code>, <code>nada</code></li><li>colores: <code>rojo</code>, <code>naranja</code>, <code>amarillo</code>, <code>verde</code>, <code>cian</code>, <code>azul</code>, <code>violeta</code>, <code>rosa</code>, <code>blanco</code></li></ul>
+<pre class="code" data-lang="cicada"><code>bpm 195
+length 8
+
+plomo = synth square gain 0.28 hpf 450
+
+ver plomo mandala violeta
+
+kick  X...x...X...x... dist 0.85
+plomo C4 [D#4 D4] G4 [C5 G4]</code></pre>
+<blockquote><span class="tag">prueba</span>Cambia <code>mandala</code> por <code>espiral</code> o por <code>plasma</code>.</blockquote>
+<h2 id="un-fondo-para-cada-parte"><a class="anchor" href="#un-fondo-para-cada-parte">Un fondo para cada parte</a></h2>
+<p>Dentro de una sección, <code>ver</code> y un fondo cambian solo esa parte. Hay once: <code>tunel</code>, <code>rejilla</code>, <code>rayos</code>, <code>niebla</code>, <code>fractal</code>, <code>hiperespacio</code>, <code>flor</code>, <code>portal</code>, <code>aceite</code>, <code>cubos</code> e <code>hipnosis</code>. Si no pones ninguno, cada sección elige el suyo.</p>
+<pre class="code" data-lang="cicada"><code>bpm 195
+
+intro 4:
+  energy 0.3
+  ver niebla
+  kick x...x...x...x...
+
+drop 8:
+  energy 1
+  ver portal
+  kick  X...x...X...x... dist 0.85
+  snare ....x.......x...</code></pre>
+<blockquote><span class="tag">prueba</span>Cambia <code>portal</code> por <code>cubos</code>, <code>aceite</code> o <code>hiperespacio</code>.</blockquote>
+<h2 id="tu-nombre-en-pantalla"><a class="anchor" href="#tu-nombre-en-pantalla">Tu nombre en pantalla</a></h2>
+<p><code>texto &quot;…&quot;</code> hace que una palabra entre de golpe con cada golpe de la pista.</p>
+<pre class="code" data-lang="cicada"><code>bpm 195
+length 8
+
+ver kick texto &quot;GABBER&quot; blanco
+
+kick  X.x.X.x.X.x.X.[xx] dist 1
+snare ....x.......x...</code></pre>
+<blockquote><span class="tag">prueba</span>Escribe tu nombre de artista en vez de GABBER.</blockquote><nav class="pager"><a href="05-azar.html">‹ Azar</a><a href="07-cadenas.html">Cadenas ›</a></nav>
+</main>
+<aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#cada-pista-se-ve">Cada pista se ve</a></li><li class="l2"><a href="#elige-la-forma">Elige la forma</a></li><li class="l2"><a href="#un-fondo-para-cada-parte">Un fondo para cada parte</a></li><li class="l2"><a href="#tu-nombre-en-pantalla">Tu nombre en pantalla</a></li></ul></aside>
+</div>
+<script src="../manual.js"></script>
+</body>
+</html>

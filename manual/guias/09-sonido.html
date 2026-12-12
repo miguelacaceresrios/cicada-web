@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño de sonido · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../../">cicada</a>
+  <ul>
+    <li><a href="../">Empezar</a></li>
+  </ul>
+  <details open><summary>Guías</summary><ul><li><a href="../guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="../guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="../guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="../guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="../guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="../guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="../guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a class="on" href="../guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details><summary>Lenguaje</summary><ul><li><a href="../lenguaje.html">Todo en una página</a></li><li><a href="../lenguaje.html#tiempo">Tiempo</a></li><li><a href="../lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="../lenguaje.html#patrones">Patrones</a></li><li><a href="../lenguaje.html#samples">Samples</a></li><li><a href="../lenguaje.html#visuales">Visuales</a></li><li><a href="../lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="../lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="../lenguaje.html#errores">Errores</a></li><li><a href="../lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<p class="eyebrow">guía 09</p><h1>Diseño de sonido</h1>
+<p>El kick de tu género, el supersaw de hardstyle, la 303 que chilla. Aquí afinas cada sonido hasta que sea el tuyo.</p>
+<figure class="shot"><img src="img/09.jpg" alt="Un supersaw y un kick hardstyle sonando en CICADA" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></figure>
+<h2 id="un-kick-para-cada-genero"><a class="anchor" href="#un-kick-para-cada-genero">Un kick para cada género</a></h2>
+<p>Detrás de <code>kick</code> va su estilo: <code>gabber</code>, <code>hardstyle</code>, <code>frenchcore</code>, <code>donk</code> o <code>techno</code>. Cada uno es una receta distinta, lista para sonar.</p>
+<pre class="code" data-lang="cicada"><code>bpm 150
+length 4
+
+kick = kick hardstyle
+
+kick x...x...x...x...</code></pre>
+<blockquote><span class="tag">prueba</span>Cambia <code>hardstyle</code> por <code>frenchcore</code>, luego por <code>donk</code>.</blockquote>
+<h2 id="afinar-y-alargar"><a class="anchor" href="#afinar-y-alargar">Afinar y alargar</a></h2>
+<p><code>tune</code> dice a qué nota cae el kick, en hercios, y <code>decay</code> cuánto dura su cola, en segundos.</p>
+<pre class="code" data-lang="cicada"><code>bpm 150
+length 4
+
+kick = kick hardstyle tune 45 decay 0.6
+
+kick x...x...x...x...</code></pre>
+<blockquote><span class="tag">prueba</span>Prueba <code>tune 60 decay 0.2</code>: más agudo y más corto.</blockquote>
+<h2 id="notas-con-forma"><a class="anchor" href="#notas-con-forma">Notas con forma</a></h2>
+<p><code>attack</code>, <code>decay</code>, <code>sustain</code> y <code>release</code> dan forma a cada nota. Con <code>decay</code> y sin <code>sustain</code>, la nota cae sola: un pluck.</p>
+<pre class="code" data-lang="cicada"><code>bpm 150
+length 4
+
+pluck = synth saw decay 0.25 gain 0.4
+
+pluck C4 D#4 G4 D#4 C5 G4 D#4 C4</code></pre>
+<blockquote><span class="tag">prueba</span>Pon <code>attack 0.3 release 0.8</code> y quita <code>decay</code>: ahora es un pad.</blockquote>
+<h2 id="supersaw"><a class="anchor" href="#supersaw">Supersaw</a></h2>
+<p><code>voices</code> pone varias sierras por nota y <code>detune</code> las desafina entre sí. Es el lead gordo del hardstyle y del hard bass, el que llena el festival.</p>
+<pre class="code" data-lang="cicada"><code>bpm 150
+length 4
+
+lead = synth saw voices 7 detune 0.4 gain 0.25 reverb 0.4 sala 0.9
+
+lead C5 ~ D#5 ~ G5 ~ D#5 ~</code></pre>
+<blockquote><span class="tag">prueba</span>Prueba <code>voices 1</code>: el mismo lead, delgado.</blockquote>
+<h2 id="ondas-con-nombre"><a class="anchor" href="#ondas-con-nombre">Ondas con nombre</a></h2>
+<p><code>hoover</code> es el clásico de rave, <code>reese</code> un bajo que se mueve y <code>acid</code> una 303 que chilla. <code>glide</code> arrastra de una nota a la siguiente.</p>
+<pre class="code" data-lang="cicada"><code>bpm 140
+length 4
+
+acid = synth acid lpf 300 res 0.85 glide 0.06 gain 0.5
+
+acid C2 C3 C2 D#2 C2 G2 C3 A#2</code></pre>
+<blockquote><span class="tag">prueba</span>Sube <code>res</code> a 1 y baja <code>lpf</code> a 200.</blockquote>
+<h2 id="el-orden-de-los-efectos"><a class="anchor" href="#el-orden-de-los-efectos">El orden de los efectos</a></h2>
+<p>Los efectos suenan en el orden en que los escribes, como pedales en fila. Romper y luego filtrar queda oscuro; filtrar y luego romper, áspero.</p>
+<pre class="code" data-lang="cicada"><code>bpm 150
+length 4
+
+bajo = synth saw fold 0.7 lpf 500 gain 0.4
+
+bajo C2 ~ C2 ~ D#2 ~ G1 ~</code></pre>
+<blockquote><span class="tag">prueba</span>Escribe <code>lpf 500 fold 0.7</code> en vez de <code>fold 0.7 lpf 500</code> y escucha la diferencia.</blockquote>
+<h2 id="un-eco-y-una-sala-para-cada-pista"><a class="anchor" href="#un-eco-y-una-sala-para-cada-pista">Un eco y una sala para cada pista</a></h2>
+<p><code>tiempo</code> es la separación del eco, en tiempos, y <code>feedback</code> cuántas veces se repite. <code>sala</code> va de un cuarto (0) a una nave (1).</p>
+<pre class="code" data-lang="cicada"><code>bpm 150
+length 4
+
+lead = synth square decay 0.15 gain 0.3 delay 0.5 tiempo 0.75 feedback 0.6 reverb 0.3 sala 0.2
+
+lead C5 ~ ~ ~ G4 ~ ~ ~</code></pre>
+<blockquote><span class="tag">prueba</span>Cambia a <code>tiempo 0.25</code> y <code>sala 1</code>.</blockquote><nav class="pager"><a href="08-samples.html">‹ Samples</a><a href="../lenguaje.html">El lenguaje entero ›</a></nav>
+</main>
+<aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#un-kick-para-cada-genero">Un kick para cada género</a></li><li class="l2"><a href="#afinar-y-alargar">Afinar y alargar</a></li><li class="l2"><a href="#notas-con-forma">Notas con forma</a></li><li class="l2"><a href="#supersaw">Supersaw</a></li><li class="l2"><a href="#ondas-con-nombre">Ondas con nombre</a></li><li class="l2"><a href="#el-orden-de-los-efectos">El orden de los efectos</a></li><li class="l2"><a href="#un-eco-y-una-sala-para-cada-pista">Un eco y una sala para cada pista</a></li></ul></aside>
+</div>
+<script src="../manual.js"></script>
+</body>
+</html>

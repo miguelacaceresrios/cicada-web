@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efectos · manual de cicada</title>
+<meta name="theme-color" content="#fbe2c8">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="frame">
+<nav class="side" aria-label="manual">
+  <a class="home" href="../../">cicada</a>
+  <ul>
+    <li><a href="../">Empezar</a></li>
+  </ul>
+  <details open><summary>Guías</summary><ul><li><a href="../guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="../guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a class="on" href="../guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a href="../guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="../guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="../guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="../guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="../guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
+  <details><summary>Lenguaje</summary><ul><li><a href="../lenguaje.html">Todo en una página</a></li><li><a href="../lenguaje.html#tiempo">Tiempo</a></li><li><a href="../lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="../lenguaje.html#patrones">Patrones</a></li><li><a href="../lenguaje.html#samples">Samples</a></li><li><a href="../lenguaje.html#visuales">Visuales</a></li><li><a href="../lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="../lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="../lenguaje.html#errores">Errores</a></li><li><a href="../lenguaje.html#pendiente">Pendiente</a></li></ul></details>
+  <p class="out"><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+</nav>
+<main>
+<p class="eyebrow">guía 04</p><h1>Efectos</h1>
+<p>De un bombo limpio a un kick que rompe los altavoces. Filtros, distorsión, eco, sala y estéreo.</p>
+<figure class="shot"><img src="img/04.jpg" alt="Un kick distorsionado y un lead con eco" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></figure>
+<h2 id="filtros"><a class="anchor" href="#filtros">Filtros</a></h2>
+<p><code>lpf</code> quita agudos y <code>hpf</code> quita graves. Van donde creas el sonido porque afectan a toda la pista.</p>
+<pre class="code" data-lang="cicada"><code>bpm 195
+length 4
+
+bajo = synth saw lpf 250 gain 0.55
+
+kick x...x...x...x...
+bajo C1 C1 G0 C1</code></pre>
+<blockquote><span class="tag">prueba</span>Baja el <code>lpf</code> a 120 y te queda un sub puro. Súbelo a 3000 y el bajo grita.</blockquote>
+<h2 id="distorsion"><a class="anchor" href="#distorsion">Distorsión</a></h2>
+<p><code>dist</code> va de 0 a 1. Ese es el sonido gabber: un bombo saturado hasta que casi es un tono.</p>
+<pre class="code" data-lang="cicada"><code>bpm 195
+length 4
+
+kick X...x...X...x... dist 0.9</code></pre>
+<blockquote><span class="tag">prueba</span>Compara <code>dist 0</code>, <code>dist 0.5</code> y <code>dist 1</code>.</blockquote>
+<h2 id="eco-y-sala"><a class="anchor" href="#eco-y-sala">Eco y sala</a></h2>
+<p><code>delay</code> y <code>reverb</code> dicen cuánto de la pista manda al eco y a la sala, de 0 a 1. Un lead seco suena de garaje; con sala, de rave.</p>
+<pre class="code" data-lang="cicada"><code>bpm 195
+length 4
+
+plomo = synth square hpf 500 delay 0.35 reverb 0.3 gain 0.28
+
+kick  X...x...X...x... dist 0.9
+plomo C4 [D#4 D4] G4 [C5 G4]</code></pre>
+<blockquote><span class="tag">prueba</span>Pon <code>reverb 1</code> y escucha la cola alargarse.</blockquote>
+<h2 id="izquierda-y-derecha"><a class="anchor" href="#izquierda-y-derecha">Izquierda y derecha</a></h2>
+<p><code>pan</code> coloca la pista en el estéreo: -1 a la izquierda, 0 en el centro y 1 a la derecha. El kick y el bajo, siempre al centro.</p>
+<pre class="code" data-lang="cicada"><code>bpm 195
+length 4
+
+kick   X...x...X...x... dist 0.9
+snare  ....x.......x... pan -0.6
+hat    x?x?x?x?x?x?x?x? gain 0.5 pan 0.6</code></pre>
+<blockquote><span class="tag">prueba</span>Con auriculares se nota mejor. Cambia los dos <code>pan</code> de lado.</blockquote><nav class="pager"><a href="03-secciones.html">‹ Secciones</a><a href="05-azar.html">Azar ›</a></nav>
+</main>
+<aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#filtros">Filtros</a></li><li class="l2"><a href="#distorsion">Distorsión</a></li><li class="l2"><a href="#eco-y-sala">Eco y sala</a></li><li class="l2"><a href="#izquierda-y-derecha">Izquierda y derecha</a></li></ul></aside>
+</div>
+<script src="../manual.js"></script>
+</body>
+</html>

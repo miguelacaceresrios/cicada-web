@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cicada</title>
+<meta name="description" content="CICADA Studio para Windows. Keep it under.">
+<meta name="theme-color" content="#8fd3c9">
+<link rel="preload" as="image" href="lana/escena.webp">
+<link rel="preload" as="image" href="lana/cigarra.webp">
+<style>
+  /* La portada, como un póster: fieltro turquesa liso y la escena tejida en
+     su panel: la muda agarrada a la rama y la cigarra
+     recién salida, colgando de ella. Las imágenes salen de lana.py. */
+  :root {
+    --tinta: #15424c;
+    --margen: clamp(16px, 3vw, 40px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: #8fd3c9 url("lana/fondo.webp") 0 0 / 256px 256px;
+    color: var(--tinta);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  main {
+    position: relative; z-index: 1;
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 64px);
+    padding: calc(var(--margen) + 8px) calc(var(--margen) + 16px);
+  }
+
+  /* La escena: rama y muda detrás, la cigarra encima, la pupila aparte. */
+  .lamina {
+    position: relative; flex: none; aspect-ratio: 640 / 800;
+    height: min(calc(100vh - 2 * var(--margen) - 24px), 800px);
+  }
+  .lamina img { position: absolute; display: block; }
+  .escena, .bicho, .bicho .cuerpo { inset: 0; width: 100%; height: 100%; }
+  .bicho { position: absolute; transform-origin: 62% 56%; }
+  .pupila { width: 3.8%; height: auto; left: calc(504.4 / 640 * 100%); top: calc(375 / 800 * 100%); transform: translate(-50%, -50%); }
+
+  footer { text-align: center; max-width: 540px; }
+  /* El nombre manda; el lema va debajo. */
+  .titulo { line-height: 0; }
+  .titulo img { width: min(100%, 460px); height: auto; }
+  .lema { line-height: 0; margin: 2px 0 26px; }
+  .lema img { width: min(72%, 300px); height: auto; }
+
+  /* Los enlaces: parches de fieltro cosidos al cielo. */
+  nav { display: flex; flex-wrap: wrap; gap: 12px 14px; justify-content: center; }
+  nav a {
+    --fieltro: #ef8a72;
+    padding: 9px 20px 10px;
+    font-size: 16px; font-style: italic; font-weight: bold; letter-spacing: .02em;
+    color: #2a1608; text-decoration: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      var(--fieltro);
+    border-radius: 14px;
+    outline: 2.5px dashed rgba(255, 248, 232, .95); outline-offset: -6px;
+    box-shadow: 0 3px 0 rgba(20, 50, 55, .25), 0 6px 12px rgba(20, 50, 55, .22), inset 0 -3px 6px rgba(0, 0, 0, .08);
+    transition: transform .18s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  nav a:nth-child(2) { --fieltro: #f2c24c; }
+  nav a:nth-child(3) { --fieltro: #f6efd8; }
+  nav a:hover, nav a:focus-visible { transform: translateY(-3px) rotate(-2deg); }
+  nav a:focus-visible { box-shadow: 0 0 0 3px var(--tinta), 0 6px 12px rgba(20, 50, 55, .22); }
+
+  /* De pie o en el móvil: la escena arriba y el texto debajo. */
+  @media (max-aspect-ratio: 1/1), (max-width: 760px) {
+    main { flex-direction: column; gap: 8px; }
+    .lamina { height: auto; width: min(100%, 460px, calc((100vh - 2 * var(--margen) - 220px) * .8)); min-width: 240px; }
+    .titulo img { width: min(70vw, 340px); }
+    .lema img { width: min(52vw, 230px); }
+    .lema { margin-bottom: 16px; }
+  }
+
+  /* Al cargar, la cigarra termina de salir de la muda; luego se mece. */
+  .escena { animation: aparece .9s ease-out both; }
+  .bicho { animation: sale 1.4s cubic-bezier(.2, 1.3, .4, 1) .3s both, mece 4.5s ease-in-out 1.9s infinite; }
+  footer { animation: aparece 1s ease-out .9s both; }
+  @keyframes aparece { from { opacity: 0; } }
+  @keyframes sale { from { transform: translate(-5%, -3%) scale(.9); opacity: 0; } }
+  @keyframes mece { 50% { transform: rotate(1.4deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .escena, .bicho, footer { animation: none; }
+    nav a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+
+<main>
+  <div class="lamina" role="img" aria-label="Escena tejida en lana: una muda de cigarra color ámbar agarrada a una rama, abierta por la espalda, y la cigarra verde recién salida colgando de ella con las alas pálidas; alrededor, hojas bordadas, bayas rojas, un sol de fieltro y nubes de algodón">
+    <img class="escena" src="lana/escena.webp" width="960" height="1200" alt="">
+    <div class="bicho">
+      <img class="cuerpo" src="lana/cigarra.webp" width="960" height="1200" alt="">
+      <img class="pupila" src="lana/pupila.webp" width="48" height="48" alt="">
+    </div>
+  </div>
+
+  <footer>
+    <h1 class="titulo"><img src="lana/titulo.webp" width="900" height="291" alt="cicada"></h1>
+    <p class="lema"><img src="lana/lema.webp" width="704" height="142" alt="keep it under"></p>
+    <nav><a href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">descargar</a><a href="manual/">manual</a><a href="https://github.com/miguelacaceresrios/cicada">código</a></nav>
+  </footer>
+</main>
+
+<script>
+  // El ojo sigue al cursor.
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lamina = document.querySelector(".lamina");
+    const pupila = document.querySelector(".pupila");
+    addEventListener("pointermove", e => {
+      const r = lamina.getBoundingClientRect();
+      const k = r.width / 640;
+      const dx = e.clientX - (r.left + 504.4 * k), dy = e.clientY - (r.top + 375 * k);
+      const d = Math.hypot(dx, dy) || 1, m = Math.min(3.5, d / 60) * k;
+      pupila.style.transform = `translate(calc(-50% + ${(dx / d * m).toFixed(1)}px), calc(-50% + ${(dy / d * m).toFixed(1)}px))`;
+    });
+  })();
+</script>
+</body>
+</html>
