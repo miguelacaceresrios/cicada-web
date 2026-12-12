@@ -885,13 +885,6 @@ if __name__ == '__main__':
         guardar(B, 'cigarra.webp')
         P = pupila(); guardar(P, 'pupila.webp', 92)
         print(f'  el ojo está en {ojo[0]:.1f}, {ojo[1]:.1f} (de 640 × 800)')
-        # todo junto y más pequeño, para el manual
-        poner(E, *B)
-        cx, cy = int(ojo[0] * S - 24), int(ojo[1] * S - 24)
-        sub = (E[0][cy:cy + 48, cx:cx + 48], E[1][cy:cy + 48, cx:cx + 48])
-        poner(sub, *P)
-        guardar((cv2.resize(E[0], (480, 600), interpolation=cv2.INTER_AREA),
-                 cv2.resize(E[1], (480, 600), interpolation=cv2.INTER_AREA)), 'entera.webp')
     if not solo or 'fondo' in solo:
         fondo()
     if not solo or 'titulo' in solo:

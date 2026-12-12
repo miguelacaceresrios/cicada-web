@@ -79,7 +79,6 @@ python lana.py escena titulo     # escena, fondo, titulo, banner, icono
 | `pupila.webp` | El botón del ojo, que sigue al cursor |
 | `titulo.webp` · `lema.webp` | *cicada* y *keep it under*, bordados |
 | `fondo.webp` | El fieltro turquesa, que se repite sin costura |
-| `entera.webp` | Todo junto y más pequeño, para la portada del manual |
 | `banner.jpg` | La imagen para compartir (1200 × 630): ramitas de jojloma y el título |
 | `favicon.*` · `apple-touch-icon.png` | Un botón de fieltro rojo con una *c* bordada (en la raíz) |
 

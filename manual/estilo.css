@@ -73,7 +73,7 @@ body {
   color: var(--head); text-decoration: none; border-radius: 6px;
 }
 .side li a:hover { color: var(--head); background: rgba(210, 64, 46, .2); }
-.side li a.on { color: var(--head); background: var(--hoja); outline: 2px dashed rgba(210, 64, 46, .55); outline-offset: -4px; }
+.side li a.on { padding-left: 14px; color: var(--head); background: var(--hoja); outline: 2px dashed rgba(210, 64, 46, .55); outline-offset: -4px; }
 .side .num { display: inline-block; width: 26px; color: var(--rosa); font-family: var(--mono); font-size: 12px; }
 .side details { margin-top: 18px; }
 .side summary {
@@ -193,13 +193,33 @@ blockquote .tag {
 .shot { margin: 18px 0 26px; }
 .shot img { border: 2px solid var(--menta); }
 
-/* Portada del manual. */
-.hero { margin: 0 0 12px; text-align: center; }
-.hero img {
-  display: inline-block; width: min(100%, 480px); height: auto;
-  animation: appear 1.2s ease-out .1s both;
+/* Portada del manual: tres pasos para arrancar. */
+.pasos {
+  list-style: none; margin: 28px 0 8px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
 }
-@keyframes appear { from { opacity: 0; transform: translateY(16px); } }
+.pasos li { margin: 0; }
+.pasos a {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 10px; height: 100%;
+  padding: 14px 16px 16px; border-radius: 12px; text-decoration: none;
+  background: var(--panel); color: var(--soft); font-size: 14.5px; line-height: 1.5;
+  border: 2px solid rgba(59, 127, 140, .5);
+  outline: 1.5px dashed rgba(59, 127, 140, .6); outline-offset: -7px;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.pasos a:hover {
+  background: var(--panel); border-color: var(--rosa); color: var(--text);
+  transform: translateY(-2px); box-shadow: 0 4px 0 rgba(210, 64, 46, .3);
+}
+.pasos b {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--rosa); color: var(--hoja); font-size: 17px;
+  outline: 1.5px dashed rgba(246, 239, 216, .7); outline-offset: -5px;
+}
+.pasos li:nth-child(2) b { background: var(--oro); color: var(--head); }
+.pasos li:nth-child(3) b { background: var(--menta); }
+.pasos strong { color: var(--head); font-size: 17px; font-weight: normal; }
+.pasos span { grid-column: 1 / -1; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 18px 0 8px; }
 .card {
   outline: 2px dashed rgba(59, 127, 140, .9); outline-offset: -7px;
@@ -256,9 +276,9 @@ blockquote .tag {
   h1 { font-size: 34px; }
   h2 { font-size: 23px; margin-top: 48px; }
   td:first-child { white-space: normal; }
+  .pasos { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero img { animation: none; }
-  .card { transition: none; }
+  .card, .pasos a { transition: none; }
 }

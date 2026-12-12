@@ -250,9 +250,14 @@ def start_page(guide_list):
         f'<a class="card" href="guias/{g["slug"]}.html"><span class="num">{g["num"]}</span>'
         f'<strong>{html.escape(g["title"])}</strong><span>{inline(g["summary"], {})}</span></a>'
         for g in guide_list)
-    return f'''<figure class="hero"><img src="../lana/entera.webp" width="800" height="640" alt="Una cigarra de lana verde, con alas de punto amarillo, recién salida de su muda, sobre un estallido de fieltro rosa"></figure>
-<h1>Manual</h1>
+    return f'''<p class="eyebrow">manual</p>
+<h1>Escribe un tema en cinco minutos</h1>
 <p class="lead">CICADA es un lenguaje para escribir hardcore, gabber y hakken como texto. Lo escribes, suena al momento, se ve con visuales que siguen la música y sale en WAV o en vídeo.</p>
+<ol class="pasos">
+  <li><a href="{DOWNLOAD}"><b>1</b><strong>Instala</strong><span>Baja <code>cicada-setup.exe</code> y ábrelo.</span></a></li>
+  <li><a href="#primera-pieza"><b>2</b><strong>Escribe</strong><span>En Studio, <code>Ctrl+N</code> y pega tu primera pieza.</span></a></li>
+  <li><a href="guias/01-primeros-pasos.html"><b>3</b><strong>Sigue</strong><span>Las guías van del primer kick al diseño de sonido.</span></a></li>
+</ol>
 
 <h2 id="instalar"><a class="anchor" href="#instalar">Instalar</a></h2>
 <p>Descarga <a href="{DOWNLOAD}">cicada-setup.exe</a> y ábrelo: es un instalador normal, sin permisos de administrador. Si Windows lo detiene, pulsa <em>Más información</em> y luego <em>Ejecutar de todas formas</em>. Después Studio se actualiza solo.</p>
