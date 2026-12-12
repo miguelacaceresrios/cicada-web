@@ -23,15 +23,15 @@
 <div class="frame">
 <nav class="side" aria-label="manual">
   <a class="home" href="../../">cicada</a>
-  <ul>
-    <li><a href="../">Empezar</a></li>
-  </ul>
-  <details open><summary>Guías</summary><ul><li><a href="../guias/01-primeros-pasos.html"><span class="num">01</span>Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html"><span class="num">02</span>Notas y sonidos</a></li><li><a href="../guias/03-secciones.html"><span class="num">03</span>Secciones</a></li><li><a href="../guias/04-efectos.html"><span class="num">04</span>Efectos</a></li><li><a class="on" href="../guias/05-azar.html"><span class="num">05</span>Azar</a></li><li><a href="../guias/06-visuales.html"><span class="num">06</span>Visuales</a></li><li><a href="../guias/07-cadenas.html"><span class="num">07</span>Cadenas</a></li><li><a href="../guias/08-samples.html"><span class="num">08</span>Samples</a></li><li><a href="../guias/09-sonido.html"><span class="num">09</span>Diseño de sonido</a></li></ul></details>
-  <details><summary>Lenguaje</summary><ul><li><a href="../lenguaje.html">Todo en una página</a></li><li><a href="../lenguaje.html#tiempo">Tiempo</a></li><li><a href="../lenguaje.html#tipos-de-linea">Tipos de línea</a></li><li><a href="../lenguaje.html#patrones">Patrones</a></li><li><a href="../lenguaje.html#samples">Samples</a></li><li><a href="../lenguaje.html#visuales">Visuales</a></li><li><a href="../lenguaje.html#cadenas-de-visuales">Cadenas de visuales</a></li><li><a href="../lenguaje.html#aleatoriedad-determinista">Aleatoriedad determinista</a></li><li><a href="../lenguaje.html#errores">Errores</a></li><li><a href="../lenguaje.html#pendiente">Pendiente</a></li></ul></details>
-  <p class="out"><a href="../../descargar.html">descargar</a> · <a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
+  <ul class="grupo"><li><a href="../">Empezar</a></li></ul>
+  <p class="grupo-titulo">Guías</p>
+  <ul class="grupo nudos"><li><a href="../guias/01-primeros-pasos.html">Primeros pasos</a></li><li><a href="../guias/02-notas-y-sonidos.html">Notas y sonidos</a></li><li><a href="../guias/03-secciones.html">Secciones</a></li><li><a href="../guias/04-efectos.html">Efectos</a></li><li><a class="on" href="../guias/05-azar.html">Azar</a></li><li><a href="../guias/06-visuales.html">Visuales</a></li><li><a href="../guias/07-cadenas.html">Cadenas</a></li><li><a href="../guias/08-samples.html">Samples</a></li><li><a href="../guias/09-sonido.html">Diseño de sonido</a></li></ul>
+  <p class="grupo-titulo">Lenguaje</p>
+  <ul class="grupo"><li><a href="../lenguaje.html">Todo en una página</a></li></ul>
+  <p class="out"><a href="../../descargar.html">descargar</a><a href="https://github.com/miguelacaceresrios/cicada" rel="noopener">código</a></p>
 </nav>
 <main>
-<p class="eyebrow">guía 05</p><h1>Azar</h1>
+<p class="eyebrow">guía 5</p><h1>Azar</h1>
 <p>Que el patrón respire como si lo tocara alguien, pero que tu tema suene igual cada vez que lo pongas.</p>
 <figure class="shot"><img src="img/05.jpg" alt="Hats y ruidos que caen al azar sobre el kick" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></figure>
 <h2 id="a-veces-si-a-veces-no"><a class="anchor" href="#a-veces-si-a-veces-no">A veces sí, a veces no</a></h2>
@@ -62,7 +62,7 @@ ruido = snare gain 0.35 hpf 2000 reverb 0.4
 
 kick  x...x...x...x...
 ruido ..?...?...?...?. prob 0.4</code></pre>
-<blockquote><span class="tag">prueba</span>Cambia a <code>seed 8</code>: otro patrón, igual de fijo.</blockquote><nav class="pager"><a href="04-efectos.html">‹ Efectos</a><a href="06-visuales.html">Visuales ›</a></nav>
+<blockquote><span class="tag">prueba</span>Cambia a <code>seed 8</code>: otro patrón, igual de fijo.</blockquote><nav class="pager"><a class="antes" href="04-efectos.html"><small>la anterior</small>Efectos</a><a class="luego" href="06-visuales.html"><small>la siguiente</small>Visuales</a></nav>
 </main>
 <aside class="toc" aria-label="en esta página"><p>en esta página</p><ul><li class="l2"><a href="#a-veces-si-a-veces-no">A veces sí, a veces no</a></li><li class="l2"><a href="#repite-un-paso">Repite un paso</a></li><li class="l2"><a href="#el-mismo-azar-siempre">El mismo azar siempre</a></li></ul></aside>
 </div>

@@ -823,25 +823,26 @@ def ramillete(L, c, ang, k, semilla, espejo=1):
     flor(L, tuple(tallo[-1]), 22 * k, 7, C['baya'], C['baya_osc'], C['oro'], semilla + 30)
 
 
-def banner(w=1200, h=630):
+def banner(w=1200, h=630, nombre='banner.jpg', tam=190, sitios=None):
     """El banner para compartir: el ornamento de jojloma sobre punto oscuro
-    y el título bordado encima, sin nada más."""
+    y el título bordado encima, sin nada más. Con otra medida (la del README
+    de cicada) se le pasan sus propios sitios."""
     tela, _ = punto(np.ones((h, w), np.float32), C['noche'] / .9, celda=(26, 29), semilla=9, plano=True, suave=True)
     L = (tela.copy(), None)
     rng = np.random.default_rng(8)
-    sitios = [(70, 90, 20), (250, 40, 160), (420, 100, -10), (800, 90, 190), (980, 40, 20), (1150, 110, 170),
+    sitios = sitios or [(70, 90, 20), (250, 40, 160), (420, 100, -10), (800, 90, 190), (980, 40, 20), (1150, 110, 170),
               (60, 330, -30), (150, 560, 10), (360, 540, -20), (1140, 330, 210), (1050, 560, 160), (840, 540, 200),
               (600, 600, -90), (600, 20, 90)]
     for i, (x, y, a) in enumerate(sitios):
         ramillete(L, (x, y), a + rng.uniform(-12, 12), rng.uniform(.95, 1.2), 500 + i * 40, 1 if i % 2 else -1)
-    t = bordado('cicada', 190, hexa('#d2402e'), 4, None, contorno=C['oro'])
+    t = bordado('cicada', tam, hexa('#d2402e'), 4, None, contorno=C['oro'])
     th, tw = t[1].shape
     y0, x0 = int(h / 2 - th / 2 - 6), int(w / 2 - tw / 2)
     sub = (L[0][y0:y0 + th, x0:x0 + tw], None)
     sub[0][:] = sub[0] * (1 - t[1][..., None]) + t[0] * t[1][..., None]
     img = Image.fromarray((np.clip(L[0], 0, 1) * 255).astype(np.uint8))
-    img.save(OUT / 'banner.jpg', quality=88, optimize=True)
-    print(f'  banner.jpg  {w}×{h}  {(OUT / "banner.jpg").stat().st_size // 1024} KB')
+    img.save(OUT / nombre, quality=88, optimize=True)
+    print(f'  {nombre}  {w}×{h}  {(OUT / nombre).stat().st_size // 1024} KB')
 
 
 def icono():
@@ -863,6 +864,88 @@ def icono():
     img.resize((64, 64), Image.LANCZOS).save(HERE / 'favicon.png')
     img.save(HERE / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     print('  favicon.png, favicon.ico, apple-touch-icon.png')
+
+
+def cuadro_mascara(n, margen, radio):
+    """Cuadrado de esquinas redondas, como el de los íconos de Windows."""
+    big = np.zeros((n * SS, n * SS), np.uint8)
+    r, a, b = radio * SS, margen * SS, (n - margen) * SS
+    cv2.rectangle(big, (a + r, a), (b - r, b), 255, -1)
+    cv2.rectangle(big, (a, a + r), (b, b - r), 255, -1)
+    for cx, cy in ((a + r, a + r), (b - r, a + r), (a + r, b - r), (b - r, b - r)):
+        cv2.circle(big, (cx, cy), r, 255, -1, cv2.LINE_AA)
+    return cv2.resize(big, (n, n), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+
+
+def app(tela_color='#6cc3b6', nombre='app.png'):
+    """El ícono de CICADA Studio: la cigarra de frente con las alas abiertas
+    (el dibujo de siempre), tejida, sobre un botón de punto turquesa."""
+    n = 512
+    L = transparente(n, n)
+    espejo = lambda polys: [np.asarray(q, float) * [-1, 1] + [n, 0] for q in polys]
+    M = lambda polys: mascara(polys, w=n, h=n, escala=1)
+
+    fondo_m = cuadro_mascara(n, 22, 104)
+    tela, _ = punto(np.ones((n, n), np.float32), hexa(tela_color) / .98, celda=(22, 25), semilla=31, plano=True, suave=True)
+    pieza(L, (tela, fondo_m), 8)
+    puntadas(L, fondo_m, C['crema'], adentro=24, largo=15, hueco=10, grosor=3.6)
+
+    # las alas: de atrás hacia delante, primero las traseras
+    for base, ang, largo, ancho, curva in (((268, 268), 20, 150, 36, .1), ((270, 238), -14, 206, 54, .1)):
+        der = gota(base, ang, largo, ancho, curva)
+        for lado, polys in ((1, der), (-1, espejo(der))):
+            m = M(polys[:1])
+            rgb, a = en_caja(punto, m, C['ala'], celda=(11, 12), radio=26, semilla=7 + abs(int(ang)) + (lado > 0), angulo=90 - ang * lado, suave=True)
+            pieza(L, (rgb, a * .94), 7)
+            cordon(L, [polys[3]], 4.4, hexa('#d9a72e'), hexa('#6e5410'), escala=1, sombra_px=1.2)
+            cordon(L, [np.vstack([polys[0], polys[0][:1]])], 6.5, C['tinta'], escala=1, sombra_px=2)
+
+    # el abdomen, con los anillos bordados
+    abd = gota((256, 236), 90, 196, 52)
+    m = M(abd[:1])
+    pieza(L, en_caja(lana, m, C['verde'], 0, hebra=6.5, radio=40, curva=12, semilla=301), 8)
+    for y in (300, 330, 360, 390):
+        xs = np.nonzero(m[y] > .5)[0]
+        if len(xs) > 6:
+            x0, x1 = xs.min() + 5, xs.max() - 5
+            cordon(L, [bezier((x0, y - 4), ((2 * x0 + x1) / 3, y + 8), ((x0 + 2 * x1) / 3, y + 8), (x1, y - 4))],
+                   4.6, C['tinta'], escala=1, sombra_px=1)
+    cordon(L, [np.vstack([abd[0], abd[0][:1]])], 6.5, C['tinta'], escala=1, sombra_px=2)
+
+    # el escudo del tórax, en V, como en el dibujo
+    tor = trazado('M184 214 C190 186 322 186 328 214 C330 248 296 280 256 292 C216 280 182 248 184 214 Z')
+    m = M(tor)
+    pieza(L, en_caja(lana, m, C['verde_claro'], 90, hebra=6, radio=34, curva=12, semilla=311), 6)
+    cordon(L, [np.array([(214, 226), (256, 262), (298, 226)], float)], 4.6, C['tinta'], escala=1, sombra_px=1)
+    cordon(L, [np.vstack([t, t[:1]]) for t in tor], 6.5, C['tinta'], escala=1, sombra_px=2)
+
+    # las antenas y la cabeza ancha
+    ant = bezier((236, 160), (232, 140), (222, 128), (206, 122))
+    cordon(L, [ant, espejo([ant])[0]], 5, C['tinta'], escala=1, sombra_px=1.5)
+    cab = [elipse(256, 180, 74, 34)]
+    m = M(cab)
+    pieza(L, en_caja(lana, m, C['verde'], 90, hebra=6, radio=26, curva=10, semilla=321), 6)
+    cordon(L, [np.vstack([cab[0], cab[0][:1]])], 6.5, C['tinta'], escala=1, sombra_px=2)
+
+    # los ojos: botones de fieltro crema con la pupila negra y su brillo
+    t = np.linspace(0, 2 * np.pi, 60)[:, None]
+    for cx in (190, 322):
+        cy, r = 168, 27
+        m = mascara(circulo=(cx, cy, r), w=n, h=n, escala=1)
+        pieza(L, en_caja(fieltro, m, C['crema'], radio=14, semilla=cx), 4)
+        cordon(L, [np.hstack([cx + r * np.cos(t), cy + r * np.sin(t)])], 6, C['tinta'], escala=1, sombra_px=1.5)
+        mira = 5 if cx < 256 else -5
+        m = mascara(circulo=(cx - mira * -1 + (4 if cx < 256 else -4), cy + 3, 12), w=n, h=n, escala=1)
+        pieza(L, en_caja(fieltro, m, hexa('#1f3a25'), radio=8, semilla=cx + 1), 2)
+        br = mascara(circulo=(cx + (4 if cx < 256 else -4) - 4, cy - 2, 4), w=n, h=n, escala=1)
+        poner(L, np.ones((n, n, 3), np.float32), cv2.GaussianBlur(br, (0, 0), 1) * .8)
+
+    conts, _ = cv2.findContours((fondo_m > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    cordon(L, [np.vstack([c[:, 0, :], c[:1, 0, :]]).astype(float) for c in conts], 14, C['oro'], C['oro_osc'], semilla=33, escala=1)
+    img = Image.fromarray((np.clip(np.dstack([L[0], L[1]]), 0, 1) * 255).astype(np.uint8))
+    img.save(OUT / nombre, optimize=True)
+    print(f'  {nombre}  {n}×{n}')
+    return img
 
 
 if __name__ == '__main__':
@@ -893,3 +976,9 @@ if __name__ == '__main__':
         banner()
     if not solo or 'icono' in solo:
         icono()
+    if not solo or 'app' in solo:
+        app()
+        banner(1600, 500, 'banner-repo.jpg', 200, [
+            (60, 80, 20), (300, 40, 165), (560, 50, -12), (1030, 50, 192), (1290, 40, 15), (1540, 90, 168),
+            (70, 330, -32), (230, 470, 8), (500, 480, -18), (1100, 480, 198), (1370, 470, 172), (1530, 330, 212),
+            (760, 30, 4)])

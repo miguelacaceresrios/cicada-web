@@ -58,50 +58,65 @@ body {
   padding: 0 32px;
 }
 
-/* ── Barra lateral ─────────────────────────────────────────────────── */
+/* ── Barra lateral: sin números ni flechas; nudos de lana ─────────── */
 .side {
-  position: sticky; top: 0;
-  height: 100vh; overflow-y: auto;
-  /* Su propio scroll recorta lo que sale por la izquierda: este margen deja
-     que el parche de la página actual sobresalga. */
-  margin-left: -16px; padding: 56px 4px 40px 16px;
-  font-size: 14.5px; line-height: 1.6;
+  position: sticky; top: 0; align-self: start;
+  max-height: 100vh; overflow-y: auto;
+  margin-left: -16px; padding: 40px 6px 40px 16px;
+  font-size: 15px; line-height: 1.5;
+  scrollbar-width: thin;
 }
 .side .home {
-  display: block; width: 170px; aspect-ratio: 900 / 291; margin: 0 0 26px -4px;
+  display: block; width: 170px; aspect-ratio: 900 / 291; margin: 0 0 18px -2px;
   background: url("../lana/titulo.webp") center / contain no-repeat;
   color: transparent; overflow: hidden; text-decoration: none;
   filter: drop-shadow(0 3px 0 rgba(21, 66, 76, .25));
   transition: transform .2s;
 }
 .side .home:hover { background-color: transparent; transform: rotate(-2deg) scale(1.04); }
-.side ul { list-style: none; margin: 0; }
+.side .grupo-titulo {
+  margin: 22px 0 6px;
+  font-family: var(--titular); font-weight: 600; font-size: 17px; color: var(--head);
+}
+.side ul { list-style: none; margin: 0 0 0 -12px; }
 .side li { margin: 0; }
 .side li a {
-  display: block; padding: 4px 12px; margin: 0 0 2px -12px;
-  color: var(--head); text-decoration: none; border-radius: 6px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 5px 12px; border-radius: 10px;
+  color: var(--head); text-decoration: none;
+  transition: background .15s, transform .15s;
 }
-.side li a:hover { color: var(--head); background: rgba(210, 64, 46, .2); }
-.side li a.on { color: var(--head); font-weight: 700; background: var(--hoja); outline: 2px dashed rgba(210, 64, 46, .55); outline-offset: -3px; box-shadow: 0 2px 0 rgba(21, 66, 76, .18); }
-.side .num { display: inline-block; width: 26px; color: var(--rosa); font-family: var(--mono); font-size: 12px; }
-.side details { margin-top: 18px; }
-.side summary {
-  cursor: pointer; list-style: none;
-  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--head); opacity: .75; padding: 4px 0 6px;
+.side li a:hover { background: rgba(246, 239, 216, .55); transform: translateX(2px); }
+.side li a.on {
+  font-weight: 700; background: var(--hoja);
+  outline: 2px dashed rgba(210, 64, 46, .55); outline-offset: -4px;
+  box-shadow: 0 2px 0 rgba(21, 66, 76, .18);
 }
-.side summary:hover { color: var(--head); }
-.side summary::-webkit-details-marker { display: none; }
-.side summary::before { content: "▸ "; color: var(--rosa); }
-.side details[open] summary::before { content: "▾ "; }
-.side .out { margin-top: 28px; font-size: 13.5px; color: var(--head); }
+/* Un nudo de lana delante de cada guía, en los colores de la escena. */
+.nudos a::before, .nudo {
+  content: ""; flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 32%, rgba(255, 255, 255, .7) 0 14%, transparent 34%),
+    repeating-conic-gradient(from 20deg, rgba(0, 0, 0, .16) 0 12deg, transparent 12deg 30deg),
+    var(--k, var(--rosa));
+  box-shadow: 0 1px 0 rgba(21, 66, 76, .35);
+}
+.nudos li:nth-child(4n+2) a::before, .cards .card:nth-child(4n+2) .nudo { --k: var(--oro); }
+.nudos li:nth-child(4n+3) a::before, .cards .card:nth-child(4n+3) .nudo { --k: #5cb84a; }
+.nudos li:nth-child(4n+4) a::before, .cards .card:nth-child(4n+4) .nudo { --k: var(--menta); }
+.nudos a.on::before { transform: scale(1.3); }
+.side .out { display: flex; gap: 8px; margin-top: 28px; font-size: 14px; }
 .side .out a {
-  display: inline-block; padding: 3px 12px; border-radius: 999px; text-decoration: none;
+  display: inline-block; padding: 4px 14px; border-radius: 12px; text-decoration: none;
+  font-family: var(--titular); font-weight: 600;
   background: var(--oro); color: var(--head);
-  outline: 1.5px dashed rgba(21, 66, 76, .45); outline-offset: -4px;
+  outline: 1.5px dashed rgba(255, 248, 232, .9); outline-offset: -4px;
+  box-shadow: 0 2px 0 rgba(21, 66, 76, .22);
+  transition: transform .18s;
 }
 .side .out a:first-child { background: #ef8a72; }
-.side .out a:hover { background: var(--hoja); }
+.side .out a:hover { background: var(--oro); transform: translateY(-2px) rotate(-2deg); }
+.side .out a:first-child:hover { background: #ef8a72; }
 
 /* ── Contenido ─────────────────────────────────────────────────────── */
 main {
@@ -120,8 +135,8 @@ h2 .anchor, h3 .anchor, h4 .anchor { color: inherit; text-decoration: none; }
 h2 .anchor:hover::after, h3 .anchor:hover::after { content: " #"; color: var(--rosa); }
 
 .eyebrow {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--rosa); margin-bottom: 8px;
+  font-family: var(--titular); font-weight: 600; font-size: 15px;
+  color: var(--rosa); margin-bottom: 4px;
 }
 .lead { font-size: 20px; color: var(--soft); margin-bottom: 8px; }
 
@@ -193,9 +208,8 @@ blockquote {
 }
 blockquote { border-left-color: var(--oro); }
 blockquote .tag {
-  display: block; font-style: normal; font-family: var(--mono);
-  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--head); margin-bottom: 4px;
+  display: block; font-style: normal; font-family: var(--titular); font-weight: 600;
+  font-size: 14px; color: var(--head); margin-bottom: 2px;
 }
 
 /* Capturas de las guías. */
@@ -244,14 +258,28 @@ blockquote .tag {
 }
 .card strong { color: var(--head); font-family: var(--titular); font-weight: 500; font-size: 18px; }
 .card { background: var(--panel); }
-.card .num { font-family: var(--mono); font-size: 12px; color: var(--rosa); }
+.card strong { display: flex; align-items: center; gap: 9px; }
+.card .nudo { width: 13px; height: 13px; }
 .card code { font-size: .8em; }
 
 /* Anterior y siguiente. */
 .pager {
-  display: flex; justify-content: space-between; gap: 16px;
-  margin-top: 64px; padding-top: 22px; border-top: 2px solid var(--menta);
-  font-style: italic;
+  display: flex; justify-content: space-between; gap: 14px;
+  margin-top: 64px;
+}
+.pager a {
+  display: flex; flex-direction: column; min-width: 40%; padding: 12px 20px 14px;
+  border-radius: 14px; text-decoration: none;
+  font-family: var(--titular); font-weight: 500; font-size: 19px; color: var(--head);
+  background: var(--panel); border: 2px solid rgba(59, 127, 140, .5);
+  outline: 1.5px dashed rgba(59, 127, 140, .6); outline-offset: -7px;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.pager a small { font-family: var(--letra); font-size: 13px; font-weight: 700; color: var(--rosa); }
+.pager .luego { text-align: right; }
+.pager a:hover {
+  background: var(--panel); border-color: var(--rosa);
+  transform: translateY(-2px); box-shadow: 0 4px 0 rgba(210, 64, 46, .3);
 }
 
 /* ── Índice de la página ───────────────────────────────────────────── */
@@ -260,7 +288,7 @@ blockquote .tag {
   max-height: 100vh; overflow-y: auto;
   padding: 72px 0 40px; font-size: 13.5px; line-height: 1.5;
 }
-.toc p { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--head); margin-bottom: 10px; }
+.toc p { font-family: var(--titular); font-weight: 600; font-size: 16px; color: var(--head); margin-bottom: 8px; }
 .toc ul { list-style: none; margin: 0; border-left: 2px solid rgba(21, 66, 76, .35); }
 .toc li { margin: 0; }
 .toc a { display: block; padding: 3px 0 3px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--head); opacity: .72; text-decoration: none; }
@@ -278,10 +306,15 @@ blockquote .tag {
   body { font-size: 16.5px; }
   .frame { grid-template-columns: 1fr; gap: 0; padding: 0 18px; }
   .side {
-    position: static; height: auto; overflow: visible;
-    margin-left: 0; padding: 28px 0 8px 12px;
+    position: static; max-height: none; overflow: visible;
+    margin-left: 0; padding: 24px 0 4px;
   }
-  .side .home { margin-bottom: 12px; }
+  .side .home { margin-bottom: 6px; }
+  .side ul { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -8px; }
+  .side li a { padding: 4px 9px; }
+  .side .grupo-titulo { margin: 14px 0 4px; }
+  .pager { flex-direction: column; }
+  .pager a { min-width: 0; }
   main { margin: 20px -6px 48px; padding: 32px 22px 48px; border-radius: 16px; outline-offset: -8px; }
   h1 { font-size: 34px; }
   h2 { font-size: 23px; margin-top: 48px; }
@@ -290,5 +323,5 @@ blockquote .tag {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .pasos a { transition: none; }
+  .card, .pasos a, .pager a, .side li a { transition: none; }
 }

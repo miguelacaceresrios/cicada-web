@@ -70,7 +70,7 @@ Para tejer todo de nuevo (tarda alrededor de un minuto) o solo algunas piezas:
 
 ```
 python lana.py
-python lana.py escena titulo     # escena, fondo, titulo, banner, icono
+python lana.py escena titulo     # escena, fondo, titulo, banner, icono, app
 ```
 
 | Pieza | Qué es |
@@ -82,6 +82,8 @@ python lana.py escena titulo     # escena, fondo, titulo, banner, icono
 | `fondo.webp` | El fieltro turquesa, que se repite sin costura |
 | `banner.jpg` | La imagen para compartir (1200 × 630): ramitas de jojloma y el título |
 | `favicon.*` · `apple-touch-icon.png` | Un botón de fieltro rojo con una *c* bordada (en la raíz) |
+| `app.png` | El ícono de CICADA Studio (512): la cigarra de frente, tejida, en un botón de punto. Se copia a `cicada/crates/cicada-studio/assets` |
+| `banner-repo.jpg` | El banner del README de cicada (1600 × 500), el mismo bordado en apaisado |
 
 Las letras se bordan con Georgia (`C:/Windows/Fonts/georgiaz.ttf`). En otro
 sistema, `lana.py` usa la fuente por defecto de Pillow.

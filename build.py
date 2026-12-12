@@ -181,25 +181,23 @@ def guides():
 
 
 def sidebar(root, current, guide_list, language_toc):
+    """La barra: un parche de fieltro. Cada guía lleva un nudo de lana en vez
+    de un número. Las partes del lenguaje ya están en el índice de la derecha."""
     def item(href, label, key):
         on = ' class="on"' if key == current else ''
         return f'<li><a{on} href="{root}{href}">{label}</a></li>'
 
-    sub = ''.join(
-        f'<li><a href="{root}lenguaje.html#{a}">{label}</a></li>'
-        for level, label, a in language_toc if level == 2)
-    lang_open = ' open' if current == 'lenguaje' else ''
-    guides_open = ' open' if current.startswith('guia') or current == 'inicio' else ''
-    g = ''.join(item(f'guias/{x["slug"]}.html', f'<span class="num">{x["num"]}</span>{html.escape(x["title"])}',
-                     'guia-' + x['num']) for x in guide_list)
+    g = ''.join(item(f'guias/{x["slug"]}.html', html.escape(x['title']), 'guia-' + x['num'])
+                for x in guide_list)
+    lang = item('lenguaje.html', 'Todo en una página', 'lenguaje')
     return f'''<nav class="side" aria-label="manual">
   <a class="home" href="{root}../">cicada</a>
-  <ul>
-    {item('', 'Empezar', 'inicio')}
-  </ul>
-  <details{guides_open}><summary>Guías</summary><ul>{g}</ul></details>
-  <details{lang_open}><summary>Lenguaje</summary><ul>{item('lenguaje.html', 'Todo en una página', 'lenguaje')}{sub}</ul></details>
-  <p class="out"><a href="{root}../descargar.html">descargar</a> · <a href="{GITHUB}" rel="noopener">código</a></p>
+  <ul class="grupo">{item('', 'Empezar', 'inicio')}</ul>
+  <p class="grupo-titulo">Guías</p>
+  <ul class="grupo nudos">{g}</ul>
+  <p class="grupo-titulo">Lenguaje</p>
+  <ul class="grupo">{lang}</ul>
+  <p class="out"><a href="{root}../descargar.html">descargar</a><a href="{GITHUB}" rel="noopener">código</a></p>
 </nav>'''
 
 
@@ -247,8 +245,8 @@ def page(root, title, body, side, toc=None, extra_head=''):
 
 def start_page(guide_list):
     cards = ''.join(
-        f'<a class="card" href="guias/{g["slug"]}.html"><span class="num">{g["num"]}</span>'
-        f'<strong>{html.escape(g["title"])}</strong><span>{inline(g["summary"], {})}</span></a>'
+        f'<a class="card" href="guias/{g["slug"]}.html">'
+        f'<strong><span class="nudo" aria-hidden="true"></span>{html.escape(g["title"])}</strong><span>{inline(g["summary"], {})}</span></a>'
         for g in guide_list)
     return f'''<p class="eyebrow">manual</p>
 <h1>Escribe un tema en cinco minutos</h1>
@@ -311,10 +309,12 @@ hat   x?x?x?x?x?x?x?x? gain 0.5</code></pre>
 
 def guide_page(g, prev, nxt):
     body, toc, title = markdown(g['file'].read_text(encoding='utf-8'), {'LANGUAGE.md': '../lenguaje.html'})
-    body = body.replace('<h1>', f'<p class="eyebrow">guía {g["num"]}</p><h1>', 1)
+    body = body.replace('<h1>', f'<p class="eyebrow">guía {int(g["num"])}</p><h1>', 1)
     nav = '<nav class="pager">'
-    nav += f'<a href="{prev["slug"]}.html">‹ {html.escape(prev["title"])}</a>' if prev else '<span></span>'
-    nav += f'<a href="{nxt["slug"]}.html">{html.escape(nxt["title"])} ›</a>' if nxt else '<a href="../lenguaje.html">El lenguaje entero ›</a>'
+    nav += (f'<a class="antes" href="{prev["slug"]}.html"><small>la anterior</small>{html.escape(prev["title"])}</a>'
+            if prev else '<span></span>')
+    nav += (f'<a class="luego" href="{nxt["slug"]}.html"><small>la siguiente</small>{html.escape(nxt["title"])}</a>'
+            if nxt else '<a class="luego" href="../lenguaje.html"><small>y después</small>El lenguaje entero</a>')
     nav += '</nav>'
     return body + nav, toc, title
 
