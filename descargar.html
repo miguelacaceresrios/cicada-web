@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>descargar · cicada</title>
+<meta name="description" content="Descarga CICADA Studio para Windows: gratis, sin permisos de administrador y se actualiza solo.">
+<meta name="theme-color" content="#8fd3c9">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="descargar cicada">
+<meta property="og:description" content="CICADA Studio para Windows: hardcore, gabber y hakken escritos como texto.">
+<meta property="og:url" content="https://miguelacaceresrios.github.io/cicada-web/descargar.html">
+<meta property="og:image" content="https://miguelacaceresrios.github.io/cicada-web/lana/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: "Fredoka"; src: url("fuentes/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fuentes/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+
+  /* Lo mismo que la portada: fieltro turquesa y parches cosidos. */
+  :root {
+    --tinta: #15424c;
+    --suave: #2f6670;
+    --crema: #fff8e8;
+    --margen: clamp(16px, 3vw, 40px);
+    --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #8fd3c9 url("lana/fondo.webp") 0 0 / 256px 256px;
+    color: var(--tinta);
+    font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px; line-height: 1.55;
+  }
+  main {
+    max-width: 760px; margin: 0 auto;
+    padding: calc(var(--margen) + 12px) var(--margen) 64px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  a { color: inherit; }
+
+  .volver { align-self: flex-start; font-family: "Fredoka", sans-serif; font-weight: 600; text-decoration: none; opacity: .8; }
+  .volver:hover { opacity: 1; }
+
+  .titulo { line-height: 0; margin-top: 18px; }
+  .titulo img { width: min(78vw, 380px); height: auto; }
+  .lema { font-size: clamp(18px, 2.6vw, 22px); font-weight: 700; margin: 10px 0 34px; max-width: 30em; }
+
+  /* El botón grande: un parche de fieltro que se puede apretar. */
+  .boton {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 26px clamp(34px, 7vw, 68px) 28px;
+    font-family: "Fredoka", "Nunito", sans-serif; color: #2a1608; text-decoration: none;
+    background: var(--ruido), #ef8a72;
+    border-radius: 26px;
+    outline: 3px dashed rgba(255, 248, 232, .95); outline-offset: -10px;
+    box-shadow: 0 6px 0 rgba(20, 50, 55, .28), 0 14px 26px rgba(20, 50, 55, .25), inset 0 -5px 10px rgba(0, 0, 0, .08);
+    transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s;
+    animation: aparece .8s ease-out both;
+  }
+  .boton { max-width: 100%; }
+  .boton .grande { text-wrap: balance; font-size: clamp(26px, 5vw, 38px); font-weight: 700; letter-spacing: .01em; line-height: 1.1; }
+  .boton .flecha { display: inline-block; margin-right: 10px; animation: baja 1.6s ease-in-out 1s infinite; }
+  .boton .pequeno { font-family: "Nunito", sans-serif; font-size: 15px; font-weight: 700; opacity: .75; }
+  .boton:hover, .boton:focus-visible { transform: translateY(-4px) rotate(-1.5deg); }
+  .boton:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(20, 50, 55, .28), 0 6px 12px rgba(20, 50, 55, .2); }
+  .boton:focus-visible { box-shadow: 0 0 0 4px var(--tinta), 0 14px 26px rgba(20, 50, 55, .25); }
+
+  .detalles { margin-top: 18px; font-size: 15px; color: var(--suave); font-weight: 600; }
+  .aviso {
+    display: none; margin-top: 18px; padding: 12px 18px; max-width: 34em;
+    background: var(--ruido), #f2c24c; border-radius: 14px; font-weight: 700; font-size: 15px;
+    outline: 2px dashed rgba(255, 248, 232, .9); outline-offset: -5px;
+  }
+  .aviso.visible { display: block; }
+
+  /* Tarjetas de fieltro crema, cosidas. */
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 52px; width: 100%; }
+  .tarjeta {
+    background: var(--ruido), var(--crema); border-radius: 18px; padding: 22px 18px 20px; text-align: left;
+    outline: 2px dashed rgba(21, 66, 76, .25); outline-offset: -7px;
+    box-shadow: 0 3px 0 rgba(20, 50, 55, .18), 0 8px 16px rgba(20, 50, 55, .14);
+  }
+  .tarjeta .num {
+    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: #ef8a72; color: #2a1608; font-family: "Fredoka", sans-serif; font-weight: 700; margin-bottom: 8px;
+  }
+  .tarjeta h2 { font-family: "Fredoka", sans-serif; font-size: 19px; line-height: 1.25; margin-bottom: 4px; }
+  .tarjeta p { font-size: 15px; }
+  kbd {
+    font-family: "Fredoka", sans-serif; font-size: 13px; font-weight: 600;
+    padding: 1px 7px; border-radius: 6px; background: #f2c24c; box-shadow: 0 2px 0 rgba(0, 0, 0, .15);
+  }
+
+  .notas { margin-top: 26px; width: 100%; display: grid; gap: 12px; text-align: left; }
+  .nota { background: var(--ruido), rgba(255, 248, 232, .72); border-radius: 16px; padding: 16px 20px; font-size: 15px; }
+  .nota b { font-family: "Fredoka", sans-serif; font-size: 17px; display: block; margin-bottom: 2px; }
+  .huella { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; word-break: break-all; opacity: .8; }
+
+  .mas { margin-top: 30px; font-size: 15px; font-weight: 600; }
+  .mas a { font-weight: 800; }
+
+  @media (max-width: 680px) {
+    .pasos { grid-template-columns: 1fr; }
+    .boton { padding: 22px 24px 24px; }
+    .boton .flecha { margin-right: 6px; }
+  }
+
+  @keyframes aparece { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes baja { 50% { transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .boton, .boton .flecha { animation: none; }
+    .boton { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="volver" href="./">← portada</a>
+
+  <h1 class="titulo"><img src="lana/titulo.webp" width="900" height="291" alt="cicada"></h1>
+  <p class="lema">Escribe hardcore, gabber y hakken como texto, dale al play y sácalo en vídeo con visuales psicodélicas.</p>
+
+  <a class="boton" id="boton" href="https://github.com/miguelacaceresrios/cicada/releases/latest/download/cicada-setup.exe">
+    <span class="grande"><span class="flecha" aria-hidden="true">↓</span>Descargar para Windows</span>
+    <span class="pequeno" id="version">CICADA Studio · gratis</span>
+  </a>
+  <p class="detalles">Windows 10 y 11 · 64 bits · sin permisos de administrador</p>
+  <p class="aviso" id="aviso">Parece que no estás en Windows. CICADA Studio solo existe para Windows por ahora: puedes descargarlo igual para instalarlo en otro ordenador.</p>
+
+  <section class="pasos" aria-label="Cómo se instala">
+    <div class="tarjeta">
+      <span class="num">1</span>
+      <h2>Descarga</h2>
+      <p>Pulsa el botón. Es un solo archivo, <b>cicada-setup.exe</b>.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="num">2</span>
+      <h2>Instala</h2>
+      <p>Ábrelo y pulsa <b>Instalar</b>. Una ventana, unos segundos.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="num">3</span>
+      <h2>Haz ruido</h2>
+      <p>Abre <b>CICADA Studio</b> desde Inicio y pulsa <kbd>F5</kbd>. Los ejemplos ya están en Documentos.</p>
+    </div>
+  </section>
+
+  <section class="notas">
+    <div class="nota">
+      <b>Se actualiza solo</b>
+      Cuando sale una versión nueva, Studio la descarga sin molestarte y te ofrece <b style="display:inline;font-size:inherit">reiniciar y actualizar</b>. Al abrirla te cuenta qué trae. No tienes que volver aquí.
+    </div>
+    <div class="nota">
+      <b>¿Windows te avisa?</b>
+      El instalador no está firmado, así que Windows puede mostrar «Windows protegió tu PC». Pulsa <b style="display:inline;font-size:inherit">Más información</b> y luego <b style="display:inline;font-size:inherit">Ejecutar de todas formas</b>.
+    </div>
+    <div class="nota">
+      <b>Para desinstalar</b>
+      Configuración → Aplicaciones → CICADA. Tus temas en Documentos\CICADA no se tocan.
+    </div>
+    <div class="nota" id="nota-huella" hidden>
+      <b>Huella SHA-256</b>
+      Para comprobar que el archivo es el publicado:
+      <div class="huella" id="huella"></div>
+    </div>
+  </section>
+
+  <p class="mas"><a href="manual/">Aprende con las guías</a> · <a href="https://github.com/miguelacaceresrios/cicada/releases">todas las versiones</a> · <a href="https://github.com/miguelacaceresrios/cicada">código</a></p>
+</main>
+
+<script>
+  // Fuera de Windows, un aviso; el botón descarga igual.
+  (() => {
+    const ua = navigator.userAgent;
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (!/win/i.test(platform) && !/windows/i.test(ua)) {
+      document.getElementById("aviso").classList.add("visible");
+    }
+  })();
+
+  // La versión, el tamaño y la huella de la última versión, en vivo. Si
+  // GitHub no contesta, el botón sigue funcionando con su enlace fijo.
+  fetch("https://api.github.com/repos/miguelacaceresrios/cicada/releases/latest")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(release => {
+      const setup = release.assets.find(a => /^cicada-setup-.*\.exe$/.test(a.name));
+      if (!setup) return;
+      const version = release.tag_name.replace(/^v/, "");
+      const mb = (setup.size / 1e6).toFixed(1).replace(".", ",");
+      document.getElementById("version").textContent = `CICADA Studio ${version} · ${mb} MB · gratis`;
+      document.getElementById("boton").href = setup.browser_download_url;
+      if (setup.digest && setup.digest.startsWith("sha256:")) {
+        document.getElementById("huella").textContent = `${setup.name}  ${setup.digest.slice(7)}`;
+        document.getElementById("nota-huella").hidden = false;
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

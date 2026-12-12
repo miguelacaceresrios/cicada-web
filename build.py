@@ -199,7 +199,7 @@ def sidebar(root, current, guide_list, language_toc):
   </ul>
   <details{guides_open}><summary>Guías</summary><ul>{g}</ul></details>
   <details{lang_open}><summary>Lenguaje</summary><ul>{item('lenguaje.html', 'Todo en una página', 'lenguaje')}{sub}</ul></details>
-  <p class="out"><a href="{DOWNLOAD}">descargar</a> · <a href="{GITHUB}" rel="noopener">código</a></p>
+  <p class="out"><a href="{root}../descargar.html">descargar</a> · <a href="{GITHUB}" rel="noopener">código</a></p>
 </nav>'''
 
 
