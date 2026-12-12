@@ -10,6 +10,10 @@
 <link rel="icon" href="/cicada-web/favicon.ico" sizes="any">
 <link rel="icon" href="/cicada-web/favicon.png" type="image/png">
 <style>
+@font-face { font-family: "Fredoka"; src: url("/cicada-web/fuentes/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("/cicada-web/fuentes/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("/cicada-web/fuentes/nunito-italica.woff2") format("woff2"); font-weight: 200 1000; font-style: italic; font-display: swap; }
+
   /* La página que no existe: la misma escena, pero la cigarra ya se fue. */
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -17,14 +21,14 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
     padding: 24px; text-align: center;
     background: #8fd3c9 url("/cicada-web/lana/fondo.webp") 0 0 / 256px 256px;
-    color: #15424c; font-family: Georgia, "Times New Roman", serif;
+    color: #15424c; font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
   }
   img { width: min(78vw, 300px, calc((100vh - 260px) * .8)); height: auto; }
-  h1 { font-style: italic; font-size: clamp(28px, 6vw, 42px); color: #c8402e; text-shadow: 0 2px 0 #e0aa32, 0 4px 8px rgba(20, 50, 55, .25); }
+  h1 { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; font-size: clamp(28px, 6vw, 42px); color: #c8402e; text-shadow: 0 2px 0 #e0aa32, 0 4px 8px rgba(20, 50, 55, .25); }
   p { font-style: italic; font-size: 17px; }
   a {
     display: inline-block; margin-top: 4px; padding: 9px 20px 10px;
-    font-style: italic; font-weight: bold; color: #2a1608; text-decoration: none;
+    font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; color: #2a1608; text-decoration: none;
     background: #f2c24c; border-radius: 14px;
     outline: 2.5px dashed rgba(255, 248, 232, .95); outline-offset: -6px;
     box-shadow: 0 3px 0 rgba(20, 50, 55, .25), 0 6px 12px rgba(20, 50, 55, .22);

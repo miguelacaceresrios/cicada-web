@@ -29,6 +29,7 @@ cicada-web/
 ├── 404.html          lo que no existe
 ├── lana/             las imágenes, todas de lana
 ├── lana.py           el telar que las fabrica
+├── fuentes/          Fredoka y Nunito, con su licencia
 ├── manual/           el manual, generado
 └── build.py          el que genera el manual
 ```
@@ -104,6 +105,8 @@ para el estilo y `manual/manual.js` para colorear el código.
 - `404.html` muestra la escena sin la cigarra: *aquí solo quedó la muda*. Usa
   rutas que empiezan por `/cicada-web/`, así que si la web pasa a un dominio
   propio hay que cambiarlas.
+- Las letras de la web son Fredoka (títulos y botones) y Nunito (texto),
+  servidas desde `fuentes/` con su licencia OFL, sin pedir nada a Google.
 - La vista previa al compartir (`og:image`) apunta a `lana/banner.jpg` con la
   URL completa de GitHub Pages.
 

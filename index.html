@@ -21,6 +21,10 @@
 <link rel="preload" as="image" href="lana/escena.webp">
 <link rel="preload" as="image" href="lana/cigarra.webp">
 <style>
+@font-face { font-family: "Fredoka"; src: url("fuentes/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fuentes/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fuentes/nunito-italica.woff2") format("woff2"); font-weight: 200 1000; font-style: italic; font-display: swap; }
+
   /* La portada, como un póster: fieltro turquesa liso y la escena tejida en
      su panel: la muda agarrada a la rama y la cigarra
      recién salida, colgando de ella. Las imágenes salen de lana.py. */
@@ -33,7 +37,7 @@
   body {
     background: #8fd3c9 url("lana/fondo.webp") 0 0 / 256px 256px;
     color: var(--tinta);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
   }
 
   main {
@@ -65,7 +69,7 @@
   nav a {
     --fieltro: #ef8a72;
     padding: 9px 20px 10px;
-    font-size: 16px; font-style: italic; font-weight: bold; letter-spacing: .02em;
+    font-family: "Fredoka", "Nunito", sans-serif; font-size: 17px; font-weight: 600; letter-spacing: .02em;
     color: #2a1608; text-decoration: none;
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
