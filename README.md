@@ -1,5 +1,9 @@
 # cicada web
 
+![cicada](lana/banner.jpg)
+
+En línea: https://miguelacaceresrios.github.io/cicada-web/
+
 La web de CICADA: la portada (`index.html`) y el manual (`manual/`). Son
 páginas estáticas, sin dependencias ni paso de compilación: se sirven tal cual.
 
@@ -26,7 +30,7 @@ color:
 
 ```
 python lana.py                  # todo (alrededor de un minuto)
-python lana.py escena titulo    # o solo algunas piezas: escena, fondo, titulo
+python lana.py escena titulo    # o solo algunas: escena, fondo, titulo, banner, icono
 ```
 
 Necesita numpy, Pillow y OpenCV:
@@ -43,6 +47,12 @@ pip install numpy pillow opencv-python
 | `titulo.webp`, `lema.webp` | *cicada* y *keep it under*, bordados |
 | `fondo.webp` | El fieltro del fondo, que se repite sin costura |
 | `entera.webp` | Todo junto y más pequeño, para la portada del manual |
+| `banner.jpg` | El banner para compartir (1200 × 630): el ornamento de jojloma y el título |
+| `favicon.*`, `apple-touch-icon.png` | El ícono: un botón de fieltro con una *c* bordada (en la raíz) |
+
+`404.html` es la página de lo que no existe: la escena sin la cigarra. Usa
+rutas que empiezan por `/cicada-web/`; si la web pasa a un dominio propio,
+hay que cambiarlas.
 
 Los títulos se bordan con Georgia (`C:/Windows/Fonts/georgiaz.ttf`); en otro
 sistema, `lana.py` usa la fuente por defecto de Pillow.

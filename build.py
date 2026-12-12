@@ -20,6 +20,7 @@ DOCS = REPO / 'docs'
 OUT = HERE / 'manual'
 GITHUB = 'https://github.com/miguelacaceresrios/cicada'
 DOWNLOAD = GITHUB + '/releases/latest/download/cicada-setup.exe'
+BASE_WEB = 'https://miguelacaceresrios.github.io/cicada-web/manual/'
 
 
 # ── Markdown, lo justo para estos textos ─────────────────────────────────
@@ -216,6 +217,18 @@ def page(root, title, body, side, toc=None, extra_head=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · manual de cicada</title>
 <meta name="theme-color" content="#fbe2c8">
+<link rel="icon" href="{root}../favicon.ico" sizes="any">
+<link rel="icon" href="{root}../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{root}../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{html.escape(title)} · manual de cicada">
+<meta property="og:description" content="El manual de CICADA: guías paso a paso y el lenguaje completo.">
+<meta property="og:url" content="{BASE_WEB}">
+<meta property="og:image" content="https://miguelacaceresrios.github.io/cicada-web/lana/banner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="cicada, bordado en rojo y oro sobre un ornamento de hojas, bayas y flores">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{root}estilo.css">
 {extra_head}</head>
 <body>

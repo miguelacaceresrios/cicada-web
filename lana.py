@@ -781,6 +781,8 @@ def bordado(texto, tam, color, hebra, nombre, contorno=None, fuente_archivo='geo
         conts, _ = cv2.findContours((m > .5).astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
         lineas = [np.vstack([c[:, 0, :], c[:1, 0, :]]).astype(float) for c in conts if len(c) > 8]
         cordon(L, lineas, tam / 32, contorno, contorno * .45, semilla=19, escala=1, sombra_px=1.5)
+    if nombre is None:
+        return L
     guardar(L, nombre, 90)
 
 
@@ -789,6 +791,84 @@ def titulo():
     pequeño, como lema."""
     bordado('cicada', 230, hexa('#d2402e'), 4.4, 'titulo.webp', contorno=C['oro'])
     bordado('keep it under', 96, hexa('#15424c'), 3.0, 'lema.webp')
+
+
+def flor(L, c, r, petalos, color, osc, centro, semilla, sombra_px=2):
+    """Flor del ornamento: pétalos en gota bordados y el botón de fieltro."""
+    for i in range(petalos):
+        ang = i * 360 / petalos - 90
+        a = math.radians(ang)
+        base = (c[0] + math.cos(a) * r * .3, c[1] + math.sin(a) * r * .3)
+        hoja(L, base, ang, r, r * .42, color, osc, 0, semilla + i, hebra=3, escala=1, sombra_px=sombra_px)
+    m = mascara(circulo=(c[0], c[1], r * .38), w=L[0].shape[1], h=L[0].shape[0], escala=1)
+    pieza(L, en_caja(fieltro, m, centro, radio=r * .4, semilla=semilla), sombra_px)
+
+
+def ramillete(L, c, ang, k, semilla, espejo=1):
+    """Un ramillete de jojloma: tallo de oro que se curva, hojas en oro y
+    verde, un racimo de bayas y una flor roja en la punta."""
+    def p(x, y):
+        a = math.radians(ang); y *= espejo
+        return (c[0] + (x * math.cos(a) - y * math.sin(a)) * k, c[1] + (x * math.sin(a) + y * math.cos(a)) * k)
+    tallo = bezier(p(0, 0), p(40, -30), p(90, -10), p(130, -40))
+    cordon(L, [tallo], 5 * k, C['oro'], C['oro_osc'], semilla=semilla, escala=1, sombra_px=1.5)
+    for j, (f, lado, col) in enumerate(((.2, -1, 'oro'), (.38, 1, 'hoja'), (.56, -1, 'oro'), (.74, 1, 'hoja'))):
+        i = int(f * (len(tallo) - 1)); d = tallo[i + 1] - tallo[i - 1]
+        a_ = math.degrees(math.atan2(d[1], d[0])) + lado * espejo * 58
+        hoja(L, tuple(tallo[i]), a_, 46 * k * (1 - j * .1), 13 * k, C[col], C[col + '_osc'],
+             .2 * lado, semilla + j * 3, hebra=3, escala=1, sombra_px=2)
+    rama_b = bezier(tallo[int(.45 * len(tallo))], p(70, 20), p(80, 30), p(84, 40))
+    cordon(L, [rama_b], 3 * k, C['oro'], C['oro_osc'], escala=1, sombra_px=1)
+    racimo(L, tuple(rama_b[-1] + [0, 8 * k]), 6, 7 * k, semilla + 20, escala=1, sombra_px=2)
+    flor(L, tuple(tallo[-1]), 22 * k, 7, C['baya'], C['baya_osc'], C['oro'], semilla + 30)
+
+
+def banner(w=1200, h=630):
+    """El banner para compartir: el ornamento de jojloma sobre punto oscuro
+    y solo el título, bordado, en una cartela."""
+    tela, _ = punto(np.ones((h, w), np.float32), C['noche'] / .9, celda=(26, 29), semilla=9, plano=True, suave=True)
+    L = (tela.copy(), None)
+    rng = np.random.default_rng(8)
+    sitios = [(70, 90, 20), (250, 40, 160), (420, 100, -10), (800, 90, 190), (980, 40, 20), (1150, 110, 170),
+              (60, 330, -30), (150, 560, 10), (360, 540, -20), (1140, 330, 210), (1050, 560, 160), (840, 540, 200),
+              (600, 600, -90), (600, 20, 90)]
+    for i, (x, y, a) in enumerate(sitios):
+        ramillete(L, (x, y), a + rng.uniform(-12, 12), rng.uniform(.95, 1.2), 500 + i * 40, 1 if i % 2 else -1)
+    # la cartela: fieltro oscuro con puntada y cordón de oro
+    cart = elipse(w / 2, h / 2, 380, 150)
+    m = mascara([cart], w=w, h=h, escala=1)
+    pieza(L, en_caja(fieltro, m, hexa('#16201f'), radio=40, semilla=7), 10)
+    puntadas(L, m, C['oro'], adentro=14, largo=12, hueco=8, grosor=3)
+    cordon(L, [np.vstack([cart, cart[:1]])], 12, C['oro'], C['oro_osc'], semilla=3, escala=1)
+    t = bordado('cicada', 190, hexa('#d2402e'), 4, None, contorno=C['oro'])
+    th, tw = t[1].shape
+    y0, x0 = int(h / 2 - th / 2 - 6), int(w / 2 - tw / 2)
+    sub = (L[0][y0:y0 + th, x0:x0 + tw], None)
+    sub[0][:] = sub[0] * (1 - t[1][..., None]) + t[0] * t[1][..., None]
+    img = Image.fromarray((np.clip(L[0], 0, 1) * 255).astype(np.uint8))
+    img.save(OUT / 'banner.jpg', quality=88, optimize=True)
+    print(f'  banner.jpg  {w}×{h}  {(OUT / "banner.jpg").stat().st_size // 1024} KB')
+
+
+def icono():
+    """El favicon: un botón de fieltro rojo con su cordón y una c bordada."""
+    n = 256
+    L = transparente(n, n)
+    m = mascara(circulo=(128, 128, 112), w=n, h=n, escala=1)
+    pieza(L, en_caja(fieltro, m, C['baya'], radio=60, semilla=4), 6)
+    t = np.linspace(0, 2 * np.pi, 90)[:, None]
+    cordon(L, [np.hstack([128 + 100 * np.cos(t), 128 + 100 * np.sin(t)])], 16, C['oro'], C['oro_osc'], escala=1)
+    c = bordado('c', 230, C['crema'], 5, None)
+    ch, cw = c[1].shape
+    y0, x0 = 128 - ch // 2 - 14, 128 - cw // 2 + 4
+    y1, x1 = max(0, y0), max(0, x0)
+    sub = (L[0][y1:y0 + ch, x1:x0 + cw], L[1][y1:y0 + ch, x1:x0 + cw])
+    poner(sub, c[0][y1 - y0:, x1 - x0:][:sub[1].shape[0], :sub[1].shape[1]], c[1][y1 - y0:, x1 - x0:][:sub[1].shape[0], :sub[1].shape[1]])
+    img = Image.fromarray((np.clip(np.dstack([L[0], L[1]]), 0, 1) * 255).astype(np.uint8))
+    img.resize((180, 180), Image.LANCZOS).save(HERE / 'apple-touch-icon.png')
+    img.resize((64, 64), Image.LANCZOS).save(HERE / 'favicon.png')
+    img.save(HERE / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+    print('  favicon.png, favicon.ico, apple-touch-icon.png')
 
 
 if __name__ == '__main__':
@@ -822,3 +902,7 @@ if __name__ == '__main__':
         fondo()
     if not solo or 'titulo' in solo:
         titulo()
+    if not solo or 'banner' in solo:
+        banner()
+    if not solo or 'icono' in solo:
+        icono()
