@@ -96,7 +96,7 @@ body {
 
 /* ── Contenido ─────────────────────────────────────────────────────── */
 main {
-  min-width: 0; margin: 40px 0 80px; padding: 56px 60px 72px;
+  min-width: 0; margin: 40px 0 80px; padding: 56px 48px 72px;
   background: var(--hoja); border-radius: 22px;
   outline: 2px dashed rgba(210, 64, 46, .45); outline-offset: -12px;
   box-shadow: 0 6px 0 rgba(21, 66, 76, .18), 0 18px 40px rgba(21, 66, 76, .18);
@@ -104,7 +104,7 @@ main {
 
 h1, h2, h3, h4 { color: var(--head); font-weight: normal; line-height: 1.3; }
 h1 { font-size: 42px; margin-bottom: 18px; font-style: italic; font-weight: bold; letter-spacing: -.005em; }
-h2 { font-size: 26px; margin: 64px 0 16px; padding-top: 8px; }
+h2 { font-size: 26px; margin: 52px 0 14px; padding-top: 8px; }
 h3 { font-size: 20px; margin: 40px 0 12px; font-style: italic; }
 h4 { font-size: 17px; margin: 28px 0 8px; font-weight: bold; }
 h2 .anchor, h3 .anchor, h4 .anchor { color: inherit; text-decoration: none; }
@@ -145,7 +145,7 @@ code {
   border-left: 4px solid var(--menta);
   border-radius: 6px;
   overflow-x: auto;
-  font-family: var(--mono); font-size: 14px; line-height: 1.7;
+  font-family: var(--mono); font-size: 13.5px; line-height: 1.7;
 }
 .code code { background: none; border: 0; padding: 0; font-size: inherit; color: var(--text); white-space: pre; }
 .code .copy {
@@ -254,9 +254,10 @@ blockquote .tag {
 .toc p { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--head); margin-bottom: 10px; }
 .toc ul { list-style: none; margin: 0; border-left: 2px solid rgba(21, 66, 76, .35); }
 .toc li { margin: 0; }
-.toc a { display: block; padding: 3px 0 3px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--soft); text-decoration: none; }
+.toc a { display: block; padding: 3px 0 3px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--head); opacity: .72; text-decoration: none; }
 .toc a:hover { color: var(--head); background: none; }
-.toc a.on { color: var(--head); border-left-color: var(--rosa); }
+.toc a.on { color: var(--head); opacity: 1; border-left-color: var(--rosa); }
+.toc a:hover { opacity: 1; }
 .toc .l3 a { padding-left: 26px; font-size: 13px; }
 
 /* ── Pantallas más estrechas ───────────────────────────────────────── */
