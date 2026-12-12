@@ -825,7 +825,7 @@ def ramillete(L, c, ang, k, semilla, espejo=1):
 
 def banner(w=1200, h=630):
     """El banner para compartir: el ornamento de jojloma sobre punto oscuro
-    y solo el título, bordado, en una cartela."""
+    y el título bordado encima, sin nada más."""
     tela, _ = punto(np.ones((h, w), np.float32), C['noche'] / .9, celda=(26, 29), semilla=9, plano=True, suave=True)
     L = (tela.copy(), None)
     rng = np.random.default_rng(8)
@@ -834,12 +834,6 @@ def banner(w=1200, h=630):
               (600, 600, -90), (600, 20, 90)]
     for i, (x, y, a) in enumerate(sitios):
         ramillete(L, (x, y), a + rng.uniform(-12, 12), rng.uniform(.95, 1.2), 500 + i * 40, 1 if i % 2 else -1)
-    # la cartela: fieltro oscuro con puntada y cordón de oro
-    cart = elipse(w / 2, h / 2, 380, 150)
-    m = mascara([cart], w=w, h=h, escala=1)
-    pieza(L, en_caja(fieltro, m, hexa('#16201f'), radio=40, semilla=7), 10)
-    puntadas(L, m, C['oro'], adentro=14, largo=12, hueco=8, grosor=3)
-    cordon(L, [np.vstack([cart, cart[:1]])], 12, C['oro'], C['oro_osc'], semilla=3, escala=1)
     t = bordado('cicada', 190, hexa('#d2402e'), 4, None, contorno=C['oro'])
     th, tw = t[1].shape
     y0, x0 = int(h / 2 - th / 2 - 6), int(w / 2 - tw / 2)

@@ -216,7 +216,7 @@ def page(root, title, body, side, toc=None, extra_head=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · manual de cicada</title>
-<meta name="theme-color" content="#fbe2c8">
+<meta name="theme-color" content="#8fd3c9">
 <link rel="icon" href="{root}../favicon.ico" sizes="any">
 <link rel="icon" href="{root}../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{root}../apple-touch-icon.png">

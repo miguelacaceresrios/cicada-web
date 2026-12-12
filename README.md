@@ -1,37 +1,63 @@
-# cicada web
+<p align="center">
+  <img src="lana/banner.jpg" alt="cicada, bordado sobre un fondo tejido con ramitas de jojloma">
+</p>
 
-![cicada](lana/banner.jpg)
+<p align="center">
+  <b>keep it under</b><br>
+  la web de CICADA, el lenguaje para escribir hardcore, gabber y hakken como texto
+</p>
 
-En línea: https://miguelacaceresrios.github.io/cicada-web/
+<p align="center">
+  <a href="https://miguelacaceresrios.github.io/cicada-web/">portada</a> ·
+  <a href="https://miguelacaceresrios.github.io/cicada-web/manual/">manual</a> ·
+  <a href="https://github.com/miguelacaceresrios/cicada/releases/latest">descargar</a> ·
+  <a href="https://github.com/miguelacaceresrios/cicada">código de cicada</a>
+</p>
 
-La web de CICADA: la portada (`index.html`) y el manual (`manual/`). Son
-páginas estáticas, sin dependencias ni paso de compilación: se sirven tal cual.
+---
+
+La cigarra pasa años enterrada antes de salir. Esta web es el sitio donde
+sale: una portada que la muestra recién salida de su muda y un manual para
+quien quiera seguirla.
+
+Todo es HTML y CSS estático. No hay dependencias ni paso de compilación, y
+GitHub Pages lo sirve tal cual desde `master`.
+
+```
+cicada-web/
+├── index.html        la portada
+├── 404.html          lo que no existe
+├── lana/             las imágenes, todas de lana
+├── lana.py           el telar que las fabrica
+├── manual/           el manual, generado
+└── build.py          el que genera el manual
+```
 
 ## La portada
 
-Un póster tejido. A un lado, el nombre, *cicada*, bordado en rojo con cordón
-de oro; debajo, el lema, *keep it under*, y los enlaces (descargar, manual,
-código) como parches de fieltro. Al otro, la escena, cosida en un panel: la
-muda de ámbar agarrada a una rama envuelta en lana, abierta por la espalda, y
-la cigarra recién salida colgando de ella. Alrededor, hojas bordadas en
-espiga, bayas de pompón, un sol de fieltro y nubes de algodón. El fondo es
-fieltro turquesa liso.
+Es un póster tejido. A un lado está la escena, cosida en un panel de punto.
+La muda de ámbar sigue agarrada a una rama envuelta en lana, abierta por la
+espalda, y la cigarra verde cuelga de ella recién salida. Alrededor hay hojas
+bordadas en espiga, bayas de pompón, un sol de fieltro y nubes de algodón.
 
-La cigarra se mece y su ojo de botón sigue al cursor; con movimiento reducido
-todo queda quieto.
+Al otro lado están *cicada* bordado en rojo con cordón de oro, *keep it under*
+debajo, y tres parches de fieltro para descargar, leer el manual o ver el
+código.
 
-## Las imágenes: `lana.py`
+La cigarra se mece despacio y su ojo de botón te sigue con la mirada. Si
+tienes activado el movimiento reducido, se queda quieta.
 
-Las imágenes de `lana/` no se dibujan a mano: las fabrica `lana.py` a partir
-de formas, simulando el material (hebras torcidas que siguen el volumen de la
-pieza o el largo de la rama, brillo de cáscara, cordón trenzado, fieltro con
-puntadas, punto jersey, bordado a punto de satén). Si cambias una forma o un
-color:
+## `lana.py`, el telar
 
-```
-python lana.py                  # todo (alrededor de un minuto)
-python lana.py escena titulo    # o solo algunas: escena, fondo, titulo, banner, icono
-```
+Nada de `lana/` está dibujado a mano. `lana.py` parte de formas simples y
+simula el material encima:
+
+- **Hebras torcidas** que siguen el volumen de cada pieza o el largo de la rama
+- **Brillo de cáscara** para la muda
+- **Cordón trenzado** para los contornos de oro
+- **Fieltro** con puntadas a mano
+- **Punto jersey** para los paneles y el fondo del banner
+- **Bordado a punto de satén** para las letras
 
 Necesita numpy, Pillow y OpenCV:
 
@@ -39,34 +65,49 @@ Necesita numpy, Pillow y OpenCV:
 pip install numpy pillow opencv-python
 ```
 
-| Imagen | Qué es |
+Para tejer todo de nuevo (tarda alrededor de un minuto) o solo algunas piezas:
+
+```
+python lana.py
+python lana.py escena titulo     # escena, fondo, titulo, banner, icono
+```
+
+| Pieza | Qué es |
 | --- | --- |
 | `escena.webp` | El panel con la rama, la muda, las hojas, el sol y las nubes |
-| `cigarra.webp` | La cigarra, aparte para que se pueda mecer |
-| `pupila.webp` | El botón del ojo, aparte para que siga al cursor |
-| `titulo.webp`, `lema.webp` | *cicada* y *keep it under*, bordados |
-| `fondo.webp` | El fieltro del fondo, que se repite sin costura |
+| `cigarra.webp` | La cigarra sola, para que pueda mecerse |
+| `pupila.webp` | El botón del ojo, que sigue al cursor |
+| `titulo.webp` · `lema.webp` | *cicada* y *keep it under*, bordados |
+| `fondo.webp` | El fieltro turquesa, que se repite sin costura |
 | `entera.webp` | Todo junto y más pequeño, para la portada del manual |
-| `banner.jpg` | El banner para compartir (1200 × 630): el ornamento de jojloma y el título |
-| `favicon.*`, `apple-touch-icon.png` | El ícono: un botón de fieltro con una *c* bordada (en la raíz) |
+| `banner.jpg` | La imagen para compartir (1200 × 630): ramitas de jojloma y el título |
+| `favicon.*` · `apple-touch-icon.png` | Un botón de fieltro rojo con una *c* bordada (en la raíz) |
 
-`404.html` es la página de lo que no existe: la escena sin la cigarra. Usa
-rutas que empiezan por `/cicada-web/`; si la web pasa a un dominio propio,
-hay que cambiarlas.
-
-Los títulos se bordan con Georgia (`C:/Windows/Fonts/georgiaz.ttf`); en otro
+Las letras se bordan con Georgia (`C:/Windows/Fonts/georgiaz.ttf`). En otro
 sistema, `lana.py` usa la fuente por defecto de Pillow.
 
 ## El manual
 
-Se genera desde los textos del repo de CICADA, para que nunca se quede atrás.
+El manual sale de los textos del repo de CICADA, así nunca se queda atrás.
 Cuando cambian las guías o el lenguaje:
 
 ```
-python build.py                     # lee ../cicada/docs
-python build.py C:/ruta/a/cicada    # o el repo que digas
+python build.py                      # lee ../cicada/docs
+python build.py C:/ruta/a/cicada     # o el repo que le indiques
 ```
 
-Reescribe las páginas de `manual/` y copia las capturas de las guías. El
-estilo está en `manual/estilo.css` y el coloreado del código en
-`manual/manual.js`; esos dos no se generan.
+Esto reescribe las páginas de `manual/` y copia las capturas de las guías.
+Hay dos archivos que no se generan y se editan a mano: `manual/estilo.css`
+para el estilo y `manual/manual.js` para colorear el código.
+
+## Detalles
+
+- `404.html` muestra la escena sin la cigarra: *aquí solo quedó la muda*. Usa
+  rutas que empiezan por `/cicada-web/`, así que si la web pasa a un dominio
+  propio hay que cambiarlas.
+- La vista previa al compartir (`og:image`) apunta a `lana/banner.jpg` con la
+  URL completa de GitHub Pages.
+
+---
+
+<p align="center"><sub>hecho por Miguel Ángel Cáceres Ríos · tejido con <code>lana.py</code></sub></p>
