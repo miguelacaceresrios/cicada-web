@@ -98,6 +98,21 @@
   .nota b { font-family: "Fredoka", sans-serif; font-size: 17px; display: block; margin-bottom: 2px; }
   .huella { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; word-break: break-all; opacity: .8; }
 
+  /* Lo que trae la última versión, sacado de sus notas en GitHub. */
+  .novedades {
+    margin-top: 40px; width: 100%; text-align: left;
+    background: var(--ruido), var(--crema); border-radius: 18px; padding: 22px 24px 20px;
+    outline: 2px dashed rgba(21, 66, 76, .25); outline-offset: -7px;
+    box-shadow: 0 3px 0 rgba(20, 50, 55, .18), 0 8px 16px rgba(20, 50, 55, .14);
+  }
+  .novedades h2 { font-family: "Fredoka", sans-serif; font-size: 22px; margin-bottom: 10px; }
+  .novedades ul { list-style: none; display: grid; gap: 9px; }
+  .novedades li { font-size: 15px; padding-left: 22px; position: relative; }
+  .novedades li::before { content: "✦"; position: absolute; left: 0; color: #ef8a72; }
+  .novedades li b { font-family: "Fredoka", sans-serif; font-weight: 600; }
+  .novedades code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; background: rgba(21, 66, 76, .1); padding: 0 4px; border-radius: 4px; }
+  .novedades .todas { margin-top: 12px; font-size: 14px; font-weight: 700; }
+
   .mas { margin-top: 30px; font-size: 15px; font-weight: 600; }
   .mas a { font-weight: 800; }
 
@@ -128,6 +143,12 @@
   </a>
   <p class="detalles">Windows 10 y 11 · 64 bits · sin permisos de administrador</p>
   <p class="aviso" id="aviso">Parece que no estás en Windows. CICADA Studio solo existe para Windows por ahora: puedes descargarlo igual para instalarlo en otro ordenador.</p>
+
+  <section class="novedades" id="novedades" hidden aria-live="polite">
+    <h2 id="novedades-titulo">Qué trae esta versión</h2>
+    <ul id="novedades-lista"></ul>
+    <p class="todas"><a id="novedades-enlace" href="https://github.com/miguelacaceresrios/cicada/releases/latest">Las notas completas</a></p>
+  </section>
 
   <section class="pasos" aria-label="Cómo se instala">
     <div class="tarjeta">
@@ -180,6 +201,36 @@
     }
   })();
 
+  // Las novedades: los puntos de las notas de la versión (lo que hay antes
+  // de la raya), con su negrita y su código. Todo se monta como nodos, sin
+  // meter HTML de fuera en la página.
+  function novedades(release, version) {
+    const body = (release.body || "").split(/\n-{3,}\s*\n/)[0];
+    const puntos = [];
+    for (const linea of body.split(/\r?\n/)) {
+      if (/^- /.test(linea)) puntos.push(linea.slice(2).trim());
+      else if (/^\s+\S/.test(linea) && puntos.length) puntos[puntos.length - 1] += " " + linea.trim();
+    }
+    if (!puntos.length) return;
+    const lista = document.getElementById("novedades-lista");
+    for (const punto of puntos.slice(0, 10)) {
+      const li = document.createElement("li");
+      // **negrita** y `código`; lo demás, texto tal cual.
+      for (const trozo of punto.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) {
+        if (!trozo) continue;
+        let nodo;
+        if (trozo.startsWith("**")) { nodo = document.createElement("b"); nodo.textContent = trozo.slice(2, -2); }
+        else if (trozo.startsWith("`")) { nodo = document.createElement("code"); nodo.textContent = trozo.slice(1, -1); }
+        else nodo = document.createTextNode(trozo);
+        li.appendChild(nodo);
+      }
+      lista.appendChild(li);
+    }
+    document.getElementById("novedades-titulo").textContent = `Qué trae la ${version}`;
+    if (release.html_url) document.getElementById("novedades-enlace").href = release.html_url;
+    document.getElementById("novedades").hidden = false;
+  }
+
   // La versión, el tamaño y la huella de la última versión, en vivo. Si
   // GitHub no contesta, el botón sigue funcionando con su enlace fijo.
   fetch("https://api.github.com/repos/miguelacaceresrios/cicada/releases/latest")
@@ -191,6 +242,7 @@
       const mb = (setup.size / 1e6).toFixed(1).replace(".", ",");
       document.getElementById("version").textContent = `CICADA Studio ${version} · ${mb} MB · gratis`;
       document.getElementById("boton").href = setup.browser_download_url;
+      novedades(release, version);
       if (setup.digest && setup.digest.startsWith("sha256:")) {
         document.getElementById("huella").textContent = `${setup.name}  ${setup.digest.slice(7)}`;
         document.getElementById("nota-huella").hidden = false;
